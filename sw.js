@@ -3,7 +3,7 @@
 // Map tiles you've viewed are kept too (see below).
 // The page itself is always fetched fresh when there's signal, so updates
 // show up straight away.
-const APP = "hkvg-app-7c9e495512";
+const APP = "hkvg-app-aa0e73d295";
 const IMG = "hkvg-img-v1";
 const TILES = "hkvg-tiles-v1";
 const MAX_TILES = 1500; // about 30-40 MB
