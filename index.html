@@ -945,7 +945,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <header class="top">
     <div class="bar">
       <div class="clock" id="clock" aria-live="off">HK --:--</div>
-      <div style="display:flex;gap:8px;align-items:center"><span class="ver" id="ver" title="Version of the guide on this phone">Version<b>28 Nov 05:19</b></span><button class="iconbtn" id="refresh" aria-label="Check for updates"><svg class="i"><use href="#refresh"/></svg></button>
+      <div style="display:flex;gap:8px;align-items:center"><span class="ver" id="ver" title="Version of the guide on this phone">Version<b>1 Dec 13:35</b></span><button class="iconbtn" id="refresh" aria-label="Check for updates"><svg class="i"><use href="#refresh"/></svg></button>
       <button class="iconbtn" id="theme" aria-label="Switch light or dark mode"><svg class="i"><use href="#moon"/></svg></button></div>
     </div>
     <nav class="days" id="days" aria-label="Choose a day"></nav>
@@ -1668,17 +1668,49 @@ window.TRIP = {
           "Tai O is famous for its shrimp paste and salted fish.",
           "Short boat trips from Tai O go looking for Chinese white dolphins (often pink), though sightings are getting rarer."
         ],
-        order: [["Grilled squid", "燒魷魚", "Squid grilled on a stick"], ["Shrimp paste", "蝦醬", "Fermented, sun-dried shrimp: pungent and salty"], ["Egg waffle", "雞蛋仔", "Bubble waffle, crisp outside, soft inside"]],
+        order: [["Grilled squid", "燒魷魚", "Squid grilled on a stick"], ["Shrimp paste", "蝦醬", "Fermented, sun-dried shrimp: pungent and salty"], ["Egg waffle", "雞蛋仔", "Bubble waffle, crisp outside, soft inside"], ["Sugar doughnut", "沙翁", "Fried dough rolled in sugar; Tai O Bakery is known for them"]],
         eat: [
           "Shrimp paste: smell it first, on camera, and be honest. Pungent and fishy. Then taste: deeply salty and savoury, like the sea concentrated. A little goes a long way.",
           "Grilled squid: chewy, smoky, charred at the edges. Describe the chew.",
           "Point the camera at the seafood drying in the sun while you eat, and tell people this is how food has been made here for generations.",
-          "Egg waffle by the water: compare it with the one from Mong Kok."
+          "Egg waffle by the water: compare it with the one from Mong Kok.",
+          "Sugar doughnut (sa yung): tear it open while it's warm. Crisp shell, hollow and eggy inside, sugar everywhere. Think of it as Hong Kong's answer to a doughnut, but lighter."
         ],
+        tip: "Walk the main street first for snacks, then cross the bridge for the stilt-house shots. Boat trips, the temple and the old police station are the next stops.",
         go: "Walk from the Tai O bus terminus into the village.",
         q: "Tai O Fishing Village", ll: [22.2537, 113.8620] },
-      { leg: 1, t: "16:15", mode: "Bus", text: "Bus 11 Tai O → Tung Chung, about 45 min." },
-      { leg: 1, t: "17:05", mode: "MTR", text: "Tung Chung → Kowloon, Tung Chung line. Back to the Airbnb to rest." },
+      { leg: 1, t: "14:25", mode: "Walk", text: "To the boats on the creek near the bridge, a couple of minutes." },
+      { t: "14:30", en: "Tai O boat ride: stilt houses & dolphins", wiki: ["Tai O", "Chinese white dolphin"], zh: "大澳水鄉船遊", area: "Tai O", kind: "sight",
+        say: "Boat time. The stilt houses from the water, and if I'm lucky, a pink dolphin.",
+        shots: ["The boat pulling away from the pier", "Stilt houses from water level", "Open water, scanning for dolphins"],
+        vo: "The best way to see Tai O is from the water, the way the people who built it saw it. Small boats run past the stilt houses and then out towards the sea to look for Chinese white dolphins. They're often pink, which sounds made up, but it isn't. Sightings are getting rarer, though, so no promises.",
+        ask: "Ask the boat driver how often they still see dolphins.",
+        about: "Short boat trips leave from the creek near the village centre, and operators sell them along the main street. Expect around 20 minutes and roughly HK$25–40 per person, but agree the price before you get on. Dolphin sightings aren't guaranteed.",
+        facts: [
+          "Chinese white dolphins are often pink rather than white.",
+          "Sightings around Lantau have become rarer, so many trips don't see one."
+        ],
+        tip: "Agree the price and the length of the trip before you board. Sit on the side facing the stilt houses for the shots.",
+        go: "Boats leave from the creek near the Tai O bridge; operators wait along the main street.",
+        q: "Tai O boat tour", ll: [22.2533, 113.8613] },
+      { leg: 1, t: "15:00", mode: "Walk", text: "West along Shek Tsai Po Street, about 15 min: quieter stilt houses on the way." },
+      { t: "15:15", en: "Yeung Hau Temple & Tai O Heritage Hotel", wiki: ["Old Tai O Police Station", "Tai O"], zh: "楊侯古廟 · 大澳文物酒店", area: "Tai O", kind: "sight",
+        say: "The quiet end of Tai O: a temple from 1699, and an old police station on the hill.",
+        shots: ["Shek Tsai Po Street: stilt houses and drying racks", "Yeung Hau Temple's front and the incense", "The white colonial police station", "The view back over the water"],
+        vo: "Walk away from the snack stalls, and Tai O goes quiet. Along Shek Tsai Po Street is Yeung Hau Temple, built in 1699, the oldest temple to Hau Wong in Hong Kong. At the end of the road is the old Tai O Police Station. It was built in 1902, closed in 2002, and sat falling apart until it was restored and reopened as a heritage hotel in 2012. Its restaurant up on the hill is the place to sit with a drink and look back over the village.",
+        ask: "Ask the temple keeper how long they've looked after the temple.",
+        about: "Shek Tsai Po Street runs west from the village centre past quieter stilt houses. Yeung Hau Temple dates from 1699 and is the oldest Hau Wong temple in Hong Kong. At the end of the road, the old Tai O Police Station (1902) closed in 2002, fell into disrepair, and reopened in 2012 as the Tai O Heritage Hotel, with a restaurant called Tai O Lookout.",
+        facts: [
+          "Yeung Hau Temple was built in 1699.",
+          "It's the oldest temple to Hau Wong in Hong Kong.",
+          "The police station was built in 1902, closed in 2002 and reopened as a heritage hotel in 2012."
+        ],
+        tip: "Check the Tai O Lookout is open before you walk out, as hours can change. Leave enough time to walk back to the bus terminus for bus 11.",
+        go: "Walk west from the village centre along Shek Tsai Po Street, about 15 min.",
+        q: "Tai O Heritage Hotel", ll: [22.2557, 113.8545] },
+      { leg: 1, t: "16:20", mode: "Walk", text: "Back to the Tai O bus terminus, about 20 min." },
+      { leg: 1, t: "16:45", mode: "Bus", text: "Bus 11 Tai O → Tung Chung, about 45 min." },
+      { leg: 1, t: "17:35", mode: "MTR", text: "Tung Chung → Kowloon, Tung Chung line. Back to the Airbnb for a short rest." },
       { leg: 1, t: "18:30", mode: "MTR", text: "Jordan → Yau Ma Tei, change to Kwun Tong line → Yau Tong. Walk about 15 min to the village." },
       { t: "19:00", en: "Lei Yue Mun seafood village", wiki: ["Lei Yue Mun"], zh: "鯉魚門", area: "Yau Tong", kind: "food",
         say: "Lei Yue Mun. Look at these tanks. Time to go shopping for dinner.",
