@@ -945,7 +945,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <header class="top">
     <div class="bar">
       <div class="clock" id="clock" aria-live="off">HK --:--</div>
-      <div style="display:flex;gap:8px;align-items:center"><span class="ver" id="ver" title="Version of the guide on this phone">Version<b>1 Dec 13:35</b></span><button class="iconbtn" id="refresh" aria-label="Check for updates"><svg class="i"><use href="#refresh"/></svg></button>
+      <div style="display:flex;gap:8px;align-items:center"><span class="ver" id="ver" title="Version of the guide on this phone">Version<b>1 Dec 16:05</b></span><button class="iconbtn" id="refresh" aria-label="Check for updates"><svg class="i"><use href="#refresh"/></svg></button>
       <button class="iconbtn" id="theme" aria-label="Switch light or dark mode"><svg class="i"><use href="#moon"/></svg></button></div>
     </div>
     <nav class="days" id="days" aria-label="Choose a day"></nav>
@@ -1757,34 +1757,34 @@ window.TRIP = {
   {
     id: "wed", date: "2026-12-02", dow: "Wed", dom: "2", color: "#7d499d", line: "Macau purple",
     title: "Macau day trip",
-    route: "Kennedy Town → Macau old town → Taipa → Coloane → Cotai",
-    intro: "Passport day. I'm taking the ferry to Macau, which Portugal ran until 1999, and you can taste it. Old town in the morning, minchi and African chicken for lunch, the original Lord Stow's egg tart in the afternoon, and the Cotai lights tonight. Two food cultures that met centuries ago and never stopped mixing.",
+    route: "Sheung Wan ferry → Macau old town → Taipa → Coloane → Cotai",
+    intro: "Passport day. I'm taking the ferry to Macau, which Portugal ran until 1999, and you can taste it. Breakfast at an old Macau teahouse, the old town, minchi and African chicken for lunch, the original Lord Stow's egg tart in the afternoon, and the Cotai lights tonight. Two food cultures that met centuries ago and never stopped mixing.",
     items: [
-      { leg: 1, t: "06:25", mode: "MTR", text: "Jordan → Admiralty (Tsuen Wan line), change to Island line → Kennedy Town, about 25 min." },
-      { t: "07:00", en: "Sun Hing", wiki: ["Custard bun", "Dim sum"], zh: "新興食家", area: "Kennedy Town", kind: "food",
-        say: "Sun Hing, at 7am. I'm here for the custard buns that ooze.",
-        shots: ["The shopfront in early morning light"],
-        shotsIn: ["Steamer baskets", "The custard bun being torn open"],
-        vo: "Sun Hing opens at 3 in the morning and closes in the afternoon, so the people finishing their night and the people starting their day end up eating in the same place. The thing to get is lau sa bao, the 'flowing sand bun': a steamed bun filled with molten salted-egg-yolk custard. Bring cash, and be careful, because it's very hot.",
-        ask: "Ask the staff what time the first customers turn up.",
-        about: "Sun Hing in Kennedy Town opens at 3am and closes in the afternoon, which makes it a favourite for people finishing a night and people starting a day. The star is lau sa bao, 'flowing sand bun', with molten salted-egg-yolk custard inside. Bring cash.",
-        facts: [
-          "It opens at 3am and closes in the afternoon, which makes it a favourite for night owls and early workers.",
-          "Lau sa bao (流沙包) means 'flowing sand bun', for the molten salted-egg-yolk custard inside."
-        ],
-        order: [["Molten custard buns", "流沙包", "Steamed bun with molten salted-egg custard"], ["Siu mai", "燒賣", "Open-topped pork and prawn dumpling"], ["Char siu buns", "叉燒包", "Fluffy steamed bun with sweet barbecued pork"]],
-        eat: [
-          "Custard bun: give it a few seconds, then tear it open slowly on camera so the custard runs. Sweet and salty at once, rich, a little grainy, like sand. That's the name.",
-          "Warn people it's hot. Very hot.",
-          "Siu mai (燒賣): an open-topped dumpling, pork and prawn packed into a thin yellow wrapper, so you can see the filling on top. Think of it as a little meat cupcake in dumpling form. You know it's a good one when it's dense and bouncy, not crumbly. Say how it compares with Tim Ho Wan."
-        ],
-        tip: "Bring cash. Bring your passport for Macau.",
-        go: "8 Smithfield Road, Kennedy Town. Short walk from Kennedy Town station.",
-        q: "Sun Hing Restaurant 8 Smithfield Road Kennedy Town", ll: [22.2843, 114.1290] },
-      { leg: 1, t: "07:40", mode: "MTR", text: "Kennedy Town → Sheung Wan, Island line. Hong Kong–Macau Ferry Terminal (Shun Tak Centre) by 08:00." },
+      { leg: 1, t: "07:25", mode: "MTR", text: "Jordan → Admiralty (Tsuen Wan line), change to Island line → Sheung Wan, about 20 min. Hong Kong–Macau Ferry Terminal (Shun Tak Centre) by 08:00. Passport!" },
       { leg: 1, t: "08:30", fixed: "Ferry 08:30 · be there 08:00", mode: "Ferry", text: "Hong Kong–Macau Ferry Terminal → Macau Outer Harbour, about 1 hour. Passport through immigration on both sides." },
-      { t: "10:00", en: "Ruins of St. Paul's & Senado Square", wiki: ["Ruins of Saint Paul's", "Senado Square"], zh: "大三巴牌坊 · 議事亭前地", area: "Macau", kind: "sight",
-        say: "Welcome to Macau. This is the Ruins of St. Paul's.",
+      { leg: 1, t: "09:30", mode: "Taxi", text: "Outer Harbour Ferry Terminal → Senado Square, about 15 min by taxi. Show the driver 南屏雅敘." },
+      { t: "09:45", en: "Nam Peng Café", wiki: ["Senado Square", "Macau"], zh: "南屏雅敘", area: "Macau, near Senado Square", kind: "food",
+        say: "Welcome to Macau. First thing: breakfast at an old-school teahouse.",
+        shots: ["The lane outside and the shopfront", "Old signs and the street waking up"],
+        shotsIn: ["The room and the people eating", "Milk tea being poured", "Your table"],
+        vo: "Before the sights, breakfast, the way Macau does it. Nam Peng is an old-fashioned teahouse tucked into the back lanes just north of Senado Square, the kind of place that opens early. It's known for its milk tea and simple café breakfasts. It's my first taste of Macau, so let's see how it compares with Hong Kong.",
+        ask: "Ask the staff what the regulars order for breakfast.",
+        about: "An old-fashioned teahouse in the back lanes north of Senado Square, known for milk tea and breakfasts like macaroni in broth. Sources list it as opening early (6am or 8am), so it's open when you arrive.",
+        facts: [
+          "Like Hong Kong, Macau has its own cafés serving Western-style breakfasts the Cantonese way."
+        ],
+        order: [["Milk tea", "奶茶", "Strong tea with evaporated milk"], ["Breakfast set", "早餐", "Toast, eggs or macaroni in broth"]],
+        eat: [
+          "Milk tea: compare it with Hong Kong's from Lan Fong Yuen. Stronger? Sweeter? Smoother? Pick one.",
+          "Narrate the room: who's eating here at this hour, and how it feels different from Hong Kong.",
+          "Keep it light: there's pork jerky by the Ruins, lunch in Taipa and egg tarts in Coloane still to come."
+        ],
+        tip: "Breakfast and a coffee, then walk to the Ruins. Hours can change, so if it's closed, any café around Senado Square does a Macau breakfast.",
+        go: "In the lanes just north of Senado Square. Use Google Maps, or show a taxi driver 南屏雅敘.",
+        q: "Nam Peng Cafe Macau 南屏雅敘", ll: [22.1952, 113.5390] },
+      { leg: 1, t: "10:35", mode: "Walk", text: "Up through the lanes to the Ruins of St. Paul's, about 10 min, past the pork jerky shops." },
+      { t: "10:45", en: "Ruins of St. Paul's & Senado Square", wiki: ["Ruins of Saint Paul's", "Senado Square"], zh: "大三巴牌坊 · 議事亭前地", area: "Macau", kind: "sight",
+        say: "The Ruins of St. Paul's. Macau's most famous sight is one wall.",
         shots: ["The facade from the bottom of the stairs", "Senado Square's wavy paving", "The pastel buildings", "Jerky shops on the way up"],
         vo: "This was once a church. It was built between 1602 and 1640, and in 1835 a fire during a typhoon burned it down. All that was left was the stone front and the stairs, and somehow, that wall became the most famous sight in Macau. Portugal ran Macau until 1999, and you can see it everywhere: the wavy black-and-white paving in Senado Square, the pastel colonial buildings. The whole old centre is a UNESCO World Heritage Site.",
         ask: "Ask a shop on the way up which snack they sell most.",
@@ -1800,7 +1800,7 @@ window.TRIP = {
           "Pork jerky: sweet, sticky and smoky, more like a thin sheet of barbecued meat than dry jerky. Compare it with jerky at home.",
           "Almond cookies (杏仁餅): plot twist, they're usually made from mung bean flour, pressed into a wooden mould and baked. That's why they crumble straight into powder in your mouth. Think of it as shortbread's drier cousin: crumbly, nutty, sweet. Don't try to talk while eating one. Or do, for the camera."
         ],
-        go: "Taxi or bus from the Outer Harbour Ferry Terminal, about 15 min.",
+        go: "A short walk from Senado Square up to the Ruins.",
         q: "Ruins of St. Paul's Macau", ll: [22.1975, 113.5409] },
       { leg: 1, t: "12:30", mode: "Bus", text: "Bus or taxi to Taipa Village, about 20–30 min." },
       { t: "13:00", en: "Taipa Village", wiki: ["Taipa Village", "Galinha à africana"], zh: "氹仔舊城區", area: "Taipa, Macau", kind: "food",
@@ -1921,13 +1921,13 @@ window.TRIP = {
         say: "Last meal in Hong Kong, so it has to be dim sum.",
         shots: ["The restaurant sign"],
         shotsIn: ["Steamers or trolleys going past", "The table full of baskets", "Pouring the tea"],
-        vo: "In Cantonese, going for dim sum is called yum cha, which means 'drink tea', because the tea is half the point. This is my last meal in Hong Kong, so it's the classics, one last time: shrimp dumplings, siu mai, char siu buns and rice rolls. And this is the final exam, against Tim Ho Wan and Sun Hing.",
+        vo: "In Cantonese, going for dim sum is called yum cha, which means 'drink tea', because the tea is half the point. This is my last meal in Hong Kong, so it's the classics, one last time: shrimp dumplings, siu mai, char siu buns and rice rolls. And this is the final exam, against Tim Ho Wan.",
         ask: "Ask what the kitchen is proudest of.",
         about: "Going for dim sum in Cantonese is yum cha, 'drink tea', because the tea is half the point. Any busy dim sum restaurant near Diamond Hill station will do. Use it as the week's final exam.",
         facts: [],
         order: [["Shrimp dumplings", "蝦餃", "Prawns in a thin, see-through wrapper"], ["Siu mai", "燒賣", "Open-topped pork and prawn dumpling"], ["Char siu buns", "叉燒包", "Fluffy bun with sweet barbecued pork"], ["Rice rolls", "腸粉", "Silky steamed rice-noodle rolls"]],
         eat: [
-          "Do a quick ranking of the week's dim sum on camera: Tim Ho Wan, Sun Hing, and this one. Be honest.",
+          "Do a quick ranking of the week's dim sum on camera: Tim Ho Wan versus this one. Be honest.",
           "Go through the classics one by one: thin, see-through shrimp dumpling wrapper, juicy siu mai, fluffy char siu bun with sweet-salty pork, silky rice rolls.",
           "When someone pours you tea, tap two fingers on the table. It's how people say thank you here. Explain it on camera."
         ],
