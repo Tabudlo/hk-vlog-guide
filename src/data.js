@@ -745,7 +745,7 @@ window.TRIP = {
     id: "wed", date: "2026-12-02", dow: "Wed", dom: "2", color: "#7d499d", line: "Macau purple",
     title: "Macau day trip",
     route: "Sheung Wan ferry → Macau old town → Taipa → Coloane → Cotai",
-    intro: "Passport day. I'm taking the ferry to Macau, which Portugal ran until 1999, and you can taste it. Breakfast at an old Macau teahouse, the old town, minchi and African chicken for lunch, the original Lord Stow's egg tart in the afternoon, and the Cotai lights tonight. Two food cultures that met centuries ago and never stopped mixing.",
+    intro: "Passport day. I'm taking the ferry to Macau, which Portugal ran until 1999, and you can taste it. Breakfast at an old Macau teahouse, the old town, an egg tart showdown, minchi and African chicken for lunch, the Cotai lights, and a Portuguese dinner before the ferry home. Two food cultures that met centuries ago and never stopped mixing.",
     items: [
       { leg: 1, t: "07:25", mode: "MTR", text: "Jordan → Admiralty (Tsuen Wan line), change to Island line → Sheung Wan, about 20 min. Hong Kong–Macau Ferry Terminal (Shun Tak Centre) by 08:00. Passport!" },
       { leg: 1, t: "08:30", fixed: "Ferry 08:30 · be there 08:00", mode: "Ferry", text: "Hong Kong–Macau Ferry Terminal → Macau Outer Harbour, about 1 hour. Passport through immigration on both sides." },
@@ -789,6 +789,28 @@ window.TRIP = {
         ],
         go: "A short walk from Senado Square up to the Ruins.",
         q: "Ruins of St. Paul's Macau", ll: [22.1975, 113.5409] },
+      { leg: 1, t: "11:50", mode: "Walk", text: "Down from the Ruins past Senado Square to Margaret's, about 10 min." },
+      { t: "12:00", en: "Margaret's Café e Nata", wiki: ["Lord Stow's Bakery", "Pastel de nata"], zh: "瑪嘉烈蛋撻", area: "Macau, near Senado Square", kind: "food",
+        say: "Margaret's Café e Nata. Egg tart number one of the day. There will be more.",
+        shots: ["The alley and the queue", "Trays of tarts coming out"],
+        shotsIn: ["The tart in your hand", "The first bite, close up"],
+        vo: "Here's a Macau story most people don't know. In 1989, Andrew Stow and Margaret Wong opened Lord Stow's Bakery together. In 1992, Margaret opened her own café, here in the old town. So Macau's two most famous egg tarts come out of the same partnership. This afternoon I'm going to the original Lord Stow's in Coloane, so this is round one.",
+        ask: "Ask the staff how many tarts they bake in a day.",
+        about: "A small café in an alley near Avenida de Almeida Ribeiro, famous for its Portuguese-style egg tarts. Margaret Wong co-founded Lord Stow's Bakery with Andrew Stow in 1989 and opened this café in 1992. Reviewers often describe her tart as lighter and less sweet than Lord Stow's. It can have a queue.",
+        facts: [
+          "Andrew Stow and Margaret Wong opened Lord Stow's Bakery together in 1989.",
+          "Margaret opened Margaret's Café e Nata in 1992.",
+          "Reviewers often find her tart lighter and less sweet than Lord Stow's."
+        ],
+        order: [["Portuguese egg tart", "葡撻", "Flaky pastry, creamy custard, burnt top"]],
+        eat: [
+          "Bite and listen for the pastry shattering. Then the custard: lighter or richer than you expected?",
+          "Save a line for this afternoon: this is round one, Margaret's versus Lord Stow's.",
+          "Remember Tai Cheong in Hong Kong on Monday: three tarts in one week. Which style is winning so far?"
+        ],
+        tip: "Check the opening hours on Google Maps before you walk over. Keep it to one tart: lunch is an hour away.",
+        go: "66 Rua do Comandante Mata e Oliveira, a few minutes' walk from Senado Square.",
+        q: "Margaret's Cafe e Nata Macau", ll: [22.1918, 113.5414] },
       { leg: 1, t: "12:30", mode: "Bus", text: "Bus or taxi to Taipa Village, about 20–30 min." },
       { t: "13:00", en: "Taipa Village", wiki: ["Taipa Village", "Galinha à africana"], zh: "氹仔舊城區", area: "Taipa, Macau", kind: "food",
         say: "Macanese lunch in Taipa: minchi and African chicken. Then a pork chop bun, because obviously.",
@@ -808,7 +830,7 @@ window.TRIP = {
           "African chicken: describe the sauce before you taste: rich, red-brown, spiced. Then say what you can pick out. Don't guess the recipe, describe what you taste.",
           "Pork chop bun: a crusty bun and a fried chop, nothing else. Talk about how simple it is, and why that works."
         ],
-        tip: "Tai Lei Loi Kei (大利來記) in Taipa is famous for pork chop buns.",
+        tip: "For the sit-down lunch: Restaurante Litoral on Rua do Regedor is Michelin-listed and known for minchi, African chicken and baked Portuguese chicken. Then a pork chop bun from Tai Lei Loi Kei (大利來記). Mok Yee Kei (serradura and durian ice cream) is listed as closed on Wednesdays.",
         go: "Rua do Cunha, Taipa.",
         q: "Rua do Cunha Taipa Macau", ll: [22.1535, 113.5566] },
       { leg: 1, t: "15:00", mode: "Bus", text: "Bus to Coloane Village, about 20 min." },
@@ -826,6 +848,7 @@ window.TRIP = {
         ],
         order: [["Portuguese egg tart", "葡撻", "Flaky pastry, creamy custard, blistered top"]],
         eat: [
+          "Round two: compare it with Margaret's from this morning. Same roots, different tart. Which one wins?",
           "Compare it with Monday's Tai Cheong tart: blistered, caramelised top here, glossy smooth top there.",
           "Bite and listen: the pastry should shatter. Flaky, crackly, buttery layers.",
           "Custard: creamy and rich, like crème brûlée where the top has caught. Then pick a side: Hong Kong or Macau?"
@@ -844,6 +867,27 @@ window.TRIP = {
         ],
         go: "Bus or taxi from Coloane.",
         q: "Cotai Strip Macau", ll: [22.1475, 113.5600] },
+      { leg: 1, t: "18:00", mode: "Taxi", text: "Cotai → Taipa Village, about 10 min." },
+      { t: "18:15", en: "Portuguese dinner in Taipa", wiki: ["Taipa Village", "Portuguese cuisine"], zh: "氹仔葡國菜", area: "Taipa, Macau", kind: "food",
+        say: "Last meal in Macau, and it's proper Portuguese.",
+        shots: ["Taipa Village lanes at night", "The restaurant front"],
+        shotsIn: ["The room", "The garlic prawns landing"],
+        vo: "Lunch was Macanese, the food that grew out of centuries of mixing. Dinner is Portuguese, the cooking it all started from. A Petisqueira is a small Portuguese restaurant in Taipa Village, and reviewers keep pointing to one dish: the garlic prawns. It's my last meal before the ferry, so I'm doing it properly.",
+        ask: "Ask your server what the most Portuguese thing on the menu is.",
+        about: "A Petisqueira is a Portuguese restaurant in Taipa Village that reviewers rate among the best in the area, with the garlic prawns getting the most mentions. Other well-reviewed options nearby: Restaurante Litoral (Macanese dishes and baked Portuguese chicken), Antonio, and O Manuel just outside the village.",
+        facts: [
+          "Portuguese cooking leans on salt cod (bacalhau), olive oil, garlic and seafood."
+        ],
+        order: [["Garlic prawns", "蒜蓉蝦", "Prawns in olive oil with lots of garlic"], ["Salt cod (bacalhau)", "馬介休", "Dried, salted cod, soaked and then baked, fried or made into fritters"], ["Portuguese chicken", "葡國雞", "Macau-style chicken in a mild coconut curry sauce"]],
+        eat: [
+          "Garlic prawns: mop the oil with bread. Describe the garlic: sweet and mellow, not sharp.",
+          "Bacalhau: explain what it is, because most people at home haven't had it. Salty, flaky, a little firm.",
+          "Compare dinner with lunch: Portuguese versus Macanese. What changed?"
+        ],
+        tip: "Menus change, so these are the classics to look for. Book ahead if you can. Leave by 19:20 for the 20:00 ferry.",
+        go: "Taipa Village, a short taxi from Cotai.",
+        q: "A Petisqueira Taipa Macau", ll: [22.1540, 113.5570] },
+      { leg: 1, t: "19:20", mode: "Taxi", text: "Taipa Village → Taipa Ferry Terminal, about 10–15 min." },
       { leg: 1, t: "20:00", fixed: "Ferry 20:00", mode: "Ferry", text: "Taipa Ferry Terminal → Hong Kong (book ahead), then MTR home. Backup: the bridge bus runs around the clock." }
     ]
   },
