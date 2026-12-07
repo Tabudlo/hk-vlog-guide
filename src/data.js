@@ -1,5 +1,5 @@
 // Trip data. Times are Hong Kong time (UTC+8). Pins are approximate; Maps links search by name and address.
-// Stop: { t, en, wiki[], zh, area, kind, say, shots[], shotsIn[], vo, ask, about, facts[], order[[en, zh, what]], eat[], tip, go, q, ll }
+// Stop: { t, en, wiki[], zh, area, kind, say, shots[], shotsIn[], vo, ask, about, facts[], order[[en, zh, what]], eat[], tip, go, q, mapLabel, maps[[label, query]], ll }
 // eat = "While you eat" prompts: what to point the camera at and how to describe the taste and texture.
 // t is only the planned order; the app does not show it. fixed = a time that can't move (booking, flight, ferry, opening, sunset), shown as a tag. wiki = Wikipedia articles tried in order for the photo.
 // Leg:  { leg, t, mode, text }
@@ -1060,7 +1060,7 @@ window.TRIP = {
         facts: [],
         tip: "Ethan's Motor Rental: 0977 846 2073 / 0954 491 0130 (Facebook: Ethan's Motor Rental), free delivery in San Juan. Honda Click 125: ₱700 for 24 hours. Helmet on (it's the law). Photograph the scooter before you ride off, check the brakes and lights, and agree the return time. Holiday traffic on the highway, so take it easy. Don't film while riding.",
         go: "Ethan's delivers to The Magic Garden.",
-        q: "motorbike rental Urbiztondo San Juan La Union", ll: [16.6722, 120.331] },
+        q: "Ethan's Motor Rental San Juan La Union", ll: [16.6722, 120.331] },
       { leg: 1, t: "09:30", mode: "Scooter", text: "Urbiztondo → San Gabriel Municipal Hall, about 30–45 min inland. Park at the municipal hall: the road on to the trailhead is narrow, steep and rough." },
       { t: "10:15", en: "Tangadan Falls", wiki: [], zh: "Tangadan Falls", area: "San Gabriel, La Union", kind: "sight",
         say: "Tangadan Falls. Away from the beach, into the jungle.",
@@ -1071,7 +1071,9 @@ window.TRIP = {
         facts: ["A local guide is required to visit the falls.", "The trek crosses rivers on the way."],
         tip: "1) Pay the ₱30 entrance at the Municipal Treasury Office and keep the receipt. 2) Get a guide at the Tourism Help Desk (about ₱500–700 per group); ask how long the trek is and say you need to be back by 13:00. 3) Leave the scooter at the hall and take a habal-habal to the trailhead (about ₱250 per bike, 20–30 min). Bring shoes you can get wet, a dry bag, water and small notes. Only swim where your guide says it's safe. San Gabriel Tourism Office: +63 72 687 0125.",
         go: "Ride to San Gabriel Municipal Hall, park, register, then habal-habal with your guide to the trailhead.",
-        q: "Tangadan Falls San Gabriel La Union", ll: [16.645, 120.435] },
+        mapLabel: "San Gabriel Municipal Hall (register here)",
+        maps: [["Tangadan Falls", "Tangadan Falls San Gabriel La Union"]],
+        q: "San Gabriel Municipal Hall La Union", ll: [16.645, 120.435] },
       { leg: 1, t: "13:15", mode: "Scooter", text: "San Gabriel → San Juan, about 30–45 min." },
       { t: "14:00", en: "Miryinda", wiki: [], zh: "Miryinda", area: "San Juan, La Union", kind: "food",
         say: "Miryinda, for the crispy pork kare-kare everyone talks about. Fingers crossed it hasn't sold out.",
@@ -1085,7 +1087,9 @@ window.TRIP = {
         eat: ["Crack the pork skin first, on mic. Then the sauce: nutty, thick, a little sweet.", "Mix in the bagoong rice: salty and funky against the sweet peanut sauce. Think of it as satay sauce meets shrimp paste.", "Compare it with the satay beef noodles from Hong Kong."],
         tip: "It can sell out, so go straight here from Tangadan. No parking at the restaurant: use the paid lot near Elyu Inasal and walk over. Hours: check @miryinda on Instagram or Facebook. If it has sold out, Sabong Fried Chicken (honey-bagoong chicken) or Gefseis Greek Grill are nearby.",
         go: "225 Urbiztondo, San Juan, La Union.",
-        q: "Miryinda San Juan La Union", ll: [16.6735, 120.332] },
+        mapLabel: "Miryinda",
+        maps: [["Parking: Elyu Inasal", "Elyu Inasal San Juan La Union"]],
+        q: "Miryinda 225 Urbiztondo San Juan La Union", ll: [16.6735, 120.332] },
       { leg: 1, t: "14:45", mode: "Scooter", text: "San Juan → San Fernando on the highway, about 20 min." },
       { t: "15:05", en: "Halo-Halo de Iloko", wiki: [], zh: "Halo-Halo de Iloko", area: "San Fernando, La Union", kind: "food",
         say: "Halo-Halo de Iloko. Halo-halo means 'mix-mix', and I intend to.",
@@ -1109,6 +1113,8 @@ window.TRIP = {
         facts: ["Ma-Cho is a name for Mazu, the Chinese sea goddess, known in Hong Kong as Tin Hau.", "The temple is seven storeys tall and looks out over the sea."],
         tip: "Listed as closing at 17:00, so keep it short, or skip it if you're running late for sunset. Shoulders and knees covered. On the way back, stop at the Partas terminal near Lorma Medical Center to ask tomorrow's Baguio bus times (and buy a ticket if you can).",
         go: "Quezon Avenue, San Fernando.",
+        mapLabel: "Ma-Cho Temple",
+        maps: [["Partas terminal (ask about tomorrow's bus)", "Partas Bus Terminal San Fernando City La Union"]],
         q: "Ma-Cho Temple San Fernando La Union", ll: [16.629, 120.3133] },
       { leg: 1, t: "16:25", mode: "Scooter", text: "San Fernando → Urbiztondo, about 20–30 min. Park the scooter at The Magic Garden (or return it), then walk to Kabsat: no riding after drinks." },
       { t: "17:15", fixed: "Sunset ~17:30", en: "Kabsat", wiki: [], zh: "Kabsat", area: "Urbiztondo, San Juan", kind: "food",
@@ -1123,7 +1129,7 @@ window.TRIP = {
         eat: ["Film the sunset first, then the food. The light won't wait.", "Kinilaw: bright, sour, a little spicy. Think of it as ceviche, but with vinegar.", "Toast to La Union, and say the one thing you'll remember about it."],
         tip: "Book the upper deck: Facebook page Kabsat La Union, or call 0917 556 5116. It's a holiday, so it'll be busy. Bus to Baguio tomorrow.",
         go: "On the beach in Urbiztondo.",
-        q: "Kabsat La Union San Juan", ll: [16.672, 120.329] }
+        q: "Kabsat La Union", ll: [16.672, 120.329] }
     ]
   },
   {
@@ -1144,7 +1150,7 @@ window.TRIP = {
         eat: ["Ube pandesal: tear it open for the purple inside. Soft, slightly sweet. Think of it as the Philippines' answer to a Hong Kong bakery bun.", "Croissant: listen for the flaky layers. Compare it with Lord Stow's pastry in Macau.", "Pick a favourite, and buy one for the bus."],
         tip: "Check their Facebook or Instagram for today's hours. Arrive soon after 9:00, but some bakes come out later.",
         go: "Costales Street, Sitio Dappat, San Juan.",
-        q: "Masa Bakehouse San Juan La Union", ll: [16.676, 120.336] },
+        q: "Masa Bakehouse La Union", ll: [16.676, 120.336] },
       { t: "10:45", en: "Check out: The Magic Garden", wiki: [], zh: "The Magic Garden", area: "San Juan, La Union", kind: "rest",
         say: "Checking out a day early. Thank you, La Union.",
         shots: ["Packing up", "One last look at the garden"],
@@ -1161,7 +1167,9 @@ window.TRIP = {
         facts: ["Naguilian Road, Marcos Highway and Kennon Road are the three main roads up to Baguio.", "Baguio is about 1,500 metres above sea level, which is why it's much cooler.", "Baguio is known as the summer capital of the Philippines."],
         tip: "Ask at the counter for the next Baguio departure (buses run every few hours; vans fill up and go). Partas customer service: (02) 724 9820, partas.customerservice@gmail.com. Have a jumper handy: Baguio is much colder than the coast.",
         go: "Partas Bus Terminal San Fernando, near Lorma Medical Center on the highway. About 1.5–2 hours to Gov. Pack Road (below SM Baguio).",
-        q: "Baguio City", ll: [16.4023, 120.596] },
+        mapLabel: "Partas terminal, San Fernando",
+        maps: [["Arrival: Gov. Pack Road terminal, Baguio", "Partas Bus Terminal Governor Pack Road Baguio"]],
+        q: "Partas Bus Terminal San Fernando City La Union", ll: [16.4023, 120.596] },
       { leg: 1, t: "14:00", mode: "Taxi", text: "Gov. Pack Road terminal → your Airbnb. Short taxi ride if you're staying near Session Road." },
       { t: "14:15", en: "Check in: Baguio Airbnb", wiki: [], zh: "Baguio", area: "Baguio", kind: "rest",
         say: "Made it to Baguio. Bags down, jumper on.",
@@ -1169,7 +1177,7 @@ window.TRIP = {
         facts: [],
         tip: "Tonight: 1) Message the Mt. Ulap Eco Trail Facebook page (facebook.com/p/MT-ULAP-ECO-TRAIL-100078172539258) to confirm you can register tomorrow; or call Ampucao Barangay Hall (074) 637-2189, or email mtulap2022@gmail.com. 2) Ask your host for a taxi at 7:00am tomorrow, or take the taxi driver's number on the way in. Nights get cold and many places have no heating: check for a hot shower and extra blankets.",
         go: "Your Airbnb (near Session Road / Burnham Park).",
-        q: "Session Road Baguio", ll: [16.4119, 120.596] },
+        q: "Burnham Park Baguio", ll: [16.4119, 120.596] },
       { leg: 1, t: "15:15", mode: "Walk", text: "Down to Session Road." },
       { t: "15:30", en: "Session Road & Burnham Park", wiki: [], zh: "Session Road · Burnham Park", area: "Baguio", kind: "sight",
         say: "First walk in Baguio. Pine trees, cool air, and Session Road.",
@@ -1180,7 +1188,9 @@ window.TRIP = {
         facts: ["Burnham Park covers about 32 hectares.", "It's named after Daniel Burnham, who drew up Baguio's original city plan."],
         tip: "Dinner nearby, then an early night: hike tomorrow.",
         go: "Session Road and Burnham Park, central Baguio.",
-        q: "Burnham Park Baguio", ll: [16.412, 120.5935] }
+        mapLabel: "Session Road",
+        maps: [["Burnham Park", "Burnham Park Baguio"]],
+        q: "Session Road Baguio", ll: [16.412, 120.5935] }
     ]
   },
   {
@@ -1199,7 +1209,9 @@ window.TRIP = {
         facts: ["'Ulap' means cloud.", "The traverse starts at Ampucao and ends at Sta. Fe, both in Itogon."],
         tip: "Bring ID, cash in small notes, water, snacks, a cap, sunscreen and a jacket. Confirm with the Mt. Ulap Eco Trail Facebook page or Ampucao Barangay Hall (074) 637-2189 that walk-in registration is OK. Hikers report the last jeep back from Sta. Fe leaves around 6pm: don't cut it close.",
         go: "Ampucao Barangay Hall, Itogon, about 40 min from Baguio.",
-        q: "Ampucao Barangay Hall Itogon", ll: [16.348, 120.64] },
+        mapLabel: "Start: Ampucao Barangay Hall",
+        maps: [["Finish: Sta. Fe, Itogon", "Santa Fe Itogon Benguet"], ["Jeepneys: Center Mall Baguio", "Center Mall Baguio"]],
+        q: "Ampucao Barangay Hall Itogon Benguet", ll: [16.348, 120.64] },
       { leg: 1, t: "14:00", mode: "Jeepney", text: "Sta. Fe → Baguio, about ₱60–100. Shops at Sta. Fe reportedly offer showers for about ₱20." },
       { t: "15:30", en: "Rest in Baguio", wiki: [], zh: "Pahinga", area: "Baguio", kind: "rest",
         say: "Legs are done. Shower, nap, food.",
@@ -1219,7 +1231,9 @@ window.TRIP = {
         eat: ["Pick the busiest grill and say why you chose it.", "Describe one thing you've never seen before: what it is, the texture, then the taste."],
         tip: "Optional: skip it if you're wiped. Keep your phone and wallet in a front pocket.",
         go: "Harrison Road (or Burnham Lake Drive), central Baguio.",
-        q: "Baguio Night Market Harrison Road", ll: [16.413, 120.5945] }
+        mapLabel: "Harrison Road",
+        maps: [["Burnham Lake Drive (if it has moved)", "Burnham Lake Drive Baguio"]],
+        q: "Harrison Road Baguio", ll: [16.413, 120.5945] }
     ]
   },
   {
@@ -1286,7 +1300,7 @@ window.TRIP = {
         eat: ["Order something local and describe it."],
         tip: "Take a taxi home rather than walking the hills late. Water before bed: slow day tomorrow.",
         go: "Session Road, central Baguio.",
-        q: "bars Session Road Baguio", ll: [16.412, 120.594] }
+        q: "Session Road Baguio", ll: [16.412, 120.594] }
     ]
   },
   {
@@ -1316,6 +1330,8 @@ window.TRIP = {
         facts: [],
         eat: ["Taste the ube jam on camera and compare it with the market one from yesterday."],
         go: "Gibraltar Road area, about 15 min from central Baguio.",
+        mapLabel: "Good Shepherd Convent",
+        maps: [["Mines View Park", "Mines View Park Baguio"]],
         q: "Good Shepherd Convent Baguio", ll: [16.419, 120.627] },
       { leg: 1, t: "13:45", mode: "Taxi", text: "To Wright Park and The Mansion, a few minutes." },
       { t: "14:00", en: "Wright Park & The Mansion", wiki: [], zh: "Wright Park · The Mansion", area: "Baguio", kind: "sight",
@@ -1326,6 +1342,8 @@ window.TRIP = {
         about: "The Mansion is the official summer residence of the President of the Philippines; Wright Park is across the road. An easy, flat walk. Optional: the strawberry farm in La Trinidad, just outside Baguio.",
         facts: ["The Mansion is the official summer residence of the President of the Philippines."],
         go: "Leonard Wood Road, Baguio.",
+        mapLabel: "The Mansion",
+        maps: [["Wright Park", "Wright Park Baguio"]],
         q: "The Mansion Baguio", ll: [16.412, 120.618] }
     ]
   }

@@ -588,7 +588,7 @@ function openStop(id, replace){
       ${sec("While you eat", s.eat && s.eat.length ? `<ul class="eat">${s.eat.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : "")}
       ${sec("Fun facts", s.facts && s.facts.length ? `<ol class="facts">${s.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>` : "")}
       ${sec("Good to know", s.tip ? `<p class="tip">${esc(s.tip)}</p>` : "")}
-      ${sec("Getting there", `<p class="go">${esc(s.go)}</p><a class="mapbtn" href="${maps}" target="_blank" rel="noopener"><svg class="i"><use href="#pin"/></svg>Open in Google Maps</a>`)}
+      ${sec("Getting there", `<p class="go">${esc(s.go)}</p><a class="mapbtn" href="${maps}" target="_blank" rel="noopener"><svg class="i"><use href="#pin"/></svg>${s.mapLabel ? `Map: ${esc(s.mapLabel)}` : "Open in Google Maps"}</a>${(s.maps || []).map(m => `<a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m[1])}" target="_blank" rel="noopener"><svg class="i"><use href="#pin"/></svg>Map: ${esc(m[0])}</a>`).join("")}`)}
       ${ph ? `<p class="credit">Photo: ${esc(ph.by)}${ph.lic ? ", " + esc(ph.lic) : ""}, via <a href="${ph.src}" target="_blank" rel="noopener">Wikimedia Commons</a> (from the Wikipedia article “${esc(ph.article)}”)</p>` : ""}
     </div>`;
   $("dBack").onclick = () => history.back();
