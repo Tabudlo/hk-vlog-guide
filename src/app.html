@@ -64,7 +64,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .top .iconbtn:active{background:rgba(255,255,255,.22)}
 .iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
 .iconbtn:active{background:var(--bg2)}
-.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.days{display:flex;gap:6px;margin-top:0;padding-top:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.days::-webkit-scrollbar{display:none}
+.days .day{flex:0 0 calc((100% - 30px) / 6);scroll-snap-align:start}
 .day{height:62px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;align-content:center;gap:1px;font-weight:700;font-size:.74rem;color:rgba(255,255,255,.85);position:relative}
 .day b{font-size:1.3rem;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 .day i{width:10px;height:10px;border-radius:50%;background:var(--c);margin-bottom:2px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
@@ -404,6 +406,9 @@ function renderDays(){
   const n = hkNow();
   $("days").innerHTML = T.days.map((d, i) => `<button class="day" style="--c:${d.color}" aria-pressed="${i === dayIdx}" data-i="${i}" aria-label="${d.dow} ${d.dom}: ${esc(d.title)}">${d.date === n.date ? '<span class="today">TODAY</span>' : ""}<i></i>${d.dow}<b>${d.dom}</b></button>`).join("");
   $("days").querySelectorAll("button").forEach(b => b.onclick = () => { dayIdx = +b.dataset.i; store.set("day", dayIdx); render(); window.scrollTo({ top: 0 }); });
+  // Keep the chosen day in view when the row scrolls sideways.
+  const row = $("days"), on = row.children[dayIdx];
+  if (on && (on.offsetLeft < row.scrollLeft || on.offsetLeft + on.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollLeft = on.offsetLeft - row.clientWidth / 2 + on.offsetWidth / 2;
 }
 function render(){
   const d = T.days[dayIdx];
@@ -694,7 +699,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 
 // ---- clock & boot
 function tick(){
-  const n = hkNow(); $("clock").innerHTML = `HK ${n.hm}<small>${n.wd} ${+n.date.slice(8)} ${["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+n.date.slice(5,7)]}</small>`;
+  const n = hkNow(); $("clock").innerHTML = `${n.date >= "2026-12-04" ? "PH" : "HK"} ${n.hm}<small>${n.wd} ${+n.date.slice(8)} ${["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+n.date.slice(5,7)]}</small>`;
 }
 const today = T.days.findIndex(d => d.date === hkNow().date);
 dayIdx = today >= 0 ? today : Math.min(store.get("day", 0), T.days.length - 1);
