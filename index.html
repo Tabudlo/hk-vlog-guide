@@ -947,7 +947,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <header class="top">
     <div class="bar">
       <div class="clock" id="clock" aria-live="off">HK --:--</div>
-      <div style="display:flex;gap:8px;align-items:center"><span class="ver" id="ver" title="Version of the guide on this phone">Version<b>11 Dec 11:45</b></span><button class="iconbtn" id="refresh" aria-label="Check for updates"><svg class="i"><use href="#refresh"/></svg></button>
+      <div style="display:flex;gap:8px;align-items:center"><span class="ver" id="ver" title="Version of the guide on this phone">Version<b>15 Dec 11:52</b></span><button class="iconbtn" id="refresh" aria-label="Check for updates"><svg class="i"><use href="#refresh"/></svg></button>
       <button class="iconbtn" id="theme" aria-label="Switch light or dark mode"><svg class="i"><use href="#moon"/></svg></button></div>
     </div>
     <nav class="days" id="days" aria-label="Choose a day"></nav>
@@ -967,7 +967,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </main>
 
   <main id="view-phrases" hidden>
-    <div class="ph-head"><h1>Cantonese phrases</h1><p>Tap the speaker to hear it (needs a Cantonese voice on your phone).</p></div>
+    <div class="ph-head"><h1 id="phTitle">Cantonese phrases</h1><p id="phSub">Tap the speaker to hear it (needs a Cantonese voice on your phone).</p></div>
     <section class="home">
       <h2>Home address for taxis</h2>
       <div class="zh" id="homeZh"></div>
@@ -2469,6 +2469,399 @@ window.TRIP = {
         go: "Baguio Burnham Suites, Kisad Road.",
         q: "Burnham Park Baguio", ll: [16.41, 120.594] }
     ]
+  },
+  {
+    id: "tp-wed", region: "tw", date: "2026-12-16", dow: "Wed", dom: "16", color: "#e3002c", line: "Tamsui–Xinyi red",
+    title: "Taipei: temples, skyline & Raohe",
+    route: "Airport → Ximending → Longshan Temple → Elephant Mountain → Taipei 101 → Raohe",
+    intro: "From Manila to Taipei. Home for the next four nights is Ximending, the old shopping district on the west side of the city. Today: noodles you eat standing on the street, a temple where the gods have to say yes before you get your fortune, sunset over the city from Elephant Mountain, Taipei 101 at night, and my first Taiwanese night market.",
+    items: [
+      { t: "09:05", fixed: "Lands 09:05", en: "Cebu Pacific Manila → Taipei", wiki: ["Taoyuan International Airport"], zh: "桃園國際機場 第一航廈", area: "Taoyuan Airport", kind: "hub",
+        say: "Landed in Taipei. Let's go.",
+        shots: ["Out of the window on landing", "The arrivals hall signs in Chinese and English", "The purple Airport MRT train pulling in"],
+        about: "Cebu Pacific's own guide says Terminal 1. The Taiwan Arrival Card is online only now: have your confirmation ready at immigration. After customs: get an EasyCard (悠遊卡) at the Airport MRT service counter or a 7-Eleven, top it up with about NT$500, and take out cash at an ATM for the night markets (about NT$36 = €1).",
+        facts: [],
+        tip: "Arrival Card: twac.immigration.gov.tw (free, ignore paid sites). Take the Airport MRT express (purple train), not the commuter (blue), to A1 Taipei Main: about 38 min, NT$160 (about €4.50). Uber works too: about NT$1,000–1,300, 45–50 min.",
+        go: "Follow the signs for the Airport MRT (機場捷運).",
+        q: "Taoyuan International Airport Terminal 1", ll: [25.0777, 121.233] },
+      { leg: 1, t: "10:15", mode: "Airport MRT", text: "Express to A1 Taipei Main, about 38 min, NT$160. Then follow the signs to the Taipei Main MRT (Blue line, lifts all the way) and ride 1 stop to Ximen. About 5–7 min walk to the hotel." },
+      { t: "11:15", en: "Stay: Happiness Inn", wiki: [], zh: "幸福旅店", area: "Neijiang St, Wanhua", kind: "rest",
+        say: "Home for the next four nights, on the edge of Ximending.",
+        shots: ["The street outside", "Your room", "Bags down"],
+        about: "No. 26, Lane 55, Neijiang St, Wanhua District (萬華區內江街55巷26號). Check-in from 15:00, check-out by 12:00. Drop your bags now and come back at 15:00. Double room with a private bathroom.",
+        facts: [],
+        tip: "Phone: +886 2 2371 6808. Ask to leave your bags until 15:00, and check the hot water and heating when you check in. Ximending is loud at night: earplugs. Taxi drivers: show them the address in the Phrases tab.",
+        go: "Ximen MRT, then about 5–7 min walk.",
+        q: "Happiness Inn 26 Lane 55 Neijiang St Wanhua Taipei", ll: [25.0408, 121.504] },
+      { leg: 1, t: "11:30", mode: "Walk", text: "To Ay-Chung on Emei St, about 6 min." },
+      { t: "11:35", en: "Ay-Chung Flour-Rice Noodle", wiki: ["Misua"], zh: "阿宗麵線", area: "Ximending", kind: "food",
+        say: "Ay-Chung. No chairs, no tables, one dish.",
+        shots: ["The queue on Emei Street", "Staff ladling from the giant pot"],
+        shotsIn: ["Your cup, with the intestine on top", "People eating standing on the pavement"],
+        vo: "First meal in Taipei, and there's nowhere to sit. Ay-Chung has served one thing in Ximending for about fifty years: mian xian, thin wheat noodles in a thick, glossy bonito broth, with braised pig intestine. You order, you get a cup, and you eat it standing on the street with everyone else. The English name says rice. It's wheat. Nobody here minds.",
+        ask: "Ask the person next to you how often they come here.",
+        about: "A stall at 8-1 Emei St, about a minute from Ximen MRT exit 6. It sells one dish: mian xian (麵線), thin wheat vermicelli in a thick, starchy bonito broth with braised pig intestine. Standing only. Small about NT$65–70, large about NT$80–85 (sources vary). Open roughly 9:00 to late evening.",
+        facts: ["Ay-Chung sells only one dish: mian xian with braised pig intestine.", "There are no seats: everyone eats standing on the street."],
+        order: [["Mian xian, small", "阿宗麵線 (小)", "Thin wheat noodles in thick bonito broth with braised pig intestine"]],
+        eat: ["Add the toppings on camera: garlic, black vinegar and chilli. Say what each one does.", "Texture first: the broth is thick and slippery, closer to gravy than soup. The noodles are soft, almost melting.", "The intestine is soft and chewy, braised so it isn't funky. Compare it with the pig skin in the Hong Kong cart noodles."],
+        tip: "Get the small: there's a lot of eating today. Cash.",
+        go: "8-1 Emei St (峨眉街8-1號), Ximending.",
+        q: "Ay-Chung Flour-Rice Noodle 8-1 Emei St Ximending", ll: [25.0436, 121.5072] },
+      { leg: 1, t: "12:05", mode: "Walk", text: "Ximending → Longshan Temple, about 12 min south (past the hotel). Or the Blue line, 1 stop." },
+      { t: "12:20", en: "Longshan Temple", wiki: ["Longshan Temple (Taipei)"], zh: "艋舺龍山寺", area: "Wanhua", kind: "sight",
+        say: "Longshan Temple. At Wong Tai Sin I just shook the sticks. Here I have to ask permission first.",
+        shots: ["The front gate and the dragons on the roof", "Incense smoke over the courtyard", "People dropping the red moon blocks on the floor", "Your own moon blocks landing"],
+        vo: "Longshan Temple was founded in 1738 by settlers from Fujian, across the strait, and it's been rebuilt after earthquakes, fires and an air raid in 1945. The story is that the bombs destroyed the main hall, but the statue of Guanyin survived. In the back hall is Mazu, the sea goddess: Tin Hau in Hong Kong, Ma-Cho in La Union. And fortune telling works differently here. At Wong Tai Sin, you just shake the sticks. Here, you drop two red moon blocks first, and the gods have to say yes before you're even allowed a stick.",
+        ask: "Ask a volunteer to help read your fortune poem, and what people ask about most.",
+        about: "Free. Moon blocks (jiaobei, 筊杯): hold the pair, say your name, birthday, where you live and your question, then drop them. One flat side up and one round side up is a yes (聖筊). Then draw a stick, and drop the blocks again to confirm it's yours (some people ask for three yeses in a row). Take the poem with your stick's number from the drawers; volunteers can help.",
+        facts: ["The temple was founded in 1738 by settlers from Fujian.", "It was badly damaged in a 1945 air raid; the story is that the main statue of Guanyin survived.", "Mazu, the sea goddess Hong Kong calls Tin Hau, has a shrine in the rear hall."],
+        tip: "Be quiet and don't film people praying up close. Mostly covered, so it works in rain.",
+        go: "211 Guangzhou St, next to Longshan Temple MRT exit 1.",
+        q: "Longshan Temple 211 Guangzhou St Wanhua Taipei", ll: [25.0372, 121.4999] },
+      { t: "13:15", en: "Bopiliao Old Street", wiki: ["Bopiliao Historic Block"], zh: "剝皮寮歷史街區", area: "Wanhua", kind: "sight",
+        say: "Bopiliao, one of the oldest streets left in Taipei.",
+        shots: ["The red-brick arcades", "Old shop signs", "The long straight lane, wide"],
+        vo: "This whole district used to be called Monga, from an indigenous word for canoe, because this is where boats came to trade on the river. Bopiliao is a row of red-brick shophouses from the Qing and Japanese eras that somehow survived. If it looks like a film set, that's because it was one: the gangster film Monga was shot here.",
+        about: "A restored block of Qing- and Japanese-era shophouses, a few minutes' walk from Longshan Temple. The street is free to walk; the exhibition rooms keep their own hours.",
+        facts: ["Wanhua's old name, Monga (艋舺), comes from an indigenous word for a canoe.", "The 2010 gangster film Monga was shot here."],
+        tip: "15 minutes is enough.",
+        go: "Lane 173, Kangding Rd, behind Longshan Temple.",
+        q: "Bopiliao Historic Block Taipei", ll: [25.0367, 121.5016] },
+      { leg: 1, t: "13:40", mode: "Walk", text: "Back north to Ximending, about 12 min (past the hotel)." },
+      { t: "14:00", en: "Bubble tea in Ximending", wiki: ["Bubble tea"], zh: "珍珠奶茶", area: "Ximending", kind: "food",
+        say: "Bubble tea, in the country that invented it. Or two teahouses that both say they did.",
+        shots: ["The Red House, Ximending's octagonal brick market hall", "The pedestrian streets", "Pearls being scooped into a cup"],
+        shotsIn: ["The cup being sealed", "The straw stabbing through the lid"],
+        vo: "Two teahouses say they invented bubble tea in the 1980s: Hanlin in Tainan, and Chun Shui Tang in Taichung, where a staff member is said to have tipped her tapioca dessert into her iced tea at a meeting. They argued about it in court for years. In 2019, a court ruled that bubble tea isn't something anyone can patent. So it doesn't matter who was first, and Ximending has a shop on every corner.",
+        ask: "Ask the person making it which sugar level locals actually order.",
+        about: "Ximending's pedestrian streets are full of bubble tea shops: pick one with a queue, or search Chun Shui Tang (春水堂) on Google Maps for the nearest branch. You choose sugar and ice: half sugar, less ice (半糖少冰) is a safe start. The Red House (西門紅樓), an octagonal brick market hall from 1908, is at the north end of Ximending.",
+        facts: ["Hanlin (Tainan) and Chun Shui Tang (Taichung) both claim to have invented bubble tea in the 1980s.", "In 2019, a court ruled that bubble tea isn't something anyone can patent."],
+        order: [["Pearl milk tea", "珍珠奶茶", "Black milk tea with chewy tapioca pearls"]],
+        eat: ["Pearls first: chewy and bouncy. Taiwanese call this texture 'QQ'.", "Say your sugar level on camera, and whether you'd change it.", "Compare it with Hong Kong milk tea: stronger and silkier there, sweeter and chewier here."],
+        tip: "Half sugar, less ice: 半糖少冰 (bàn táng shǎo bīng). It's in the Phrases tab. Check in at 15:00 and rest: it's a long evening.",
+        go: "Ximending pedestrian area, between the hotel and Ximen MRT.",
+        mapLabel: "Nearest Chun Shui Tang",
+        maps: [["Red House, Ximending", "Red House Theater Ximending"]],
+        q: "Chun Shui Tang Taipei", ll: [25.0422, 121.5068] },
+      { leg: 1, t: "15:20", mode: "MRT", text: "Ximen → Xiangshan: Green line 1 stop to Chiang Kai-shek Memorial Hall, then the Red line to the end (Xiangshan). About 30 min. Exit 2, then about 10 min walk to the trailhead." },
+      { t: "16:00", fixed: "Sunset ~17:05", en: "Elephant Mountain sunset", wiki: ["Xiangshan, Taipei"], zh: "象山", area: "Xinyi", kind: "sight",
+        say: "Elephant Mountain. Twenty minutes of stairs for the best view in Taipei.",
+        shots: ["The stairs from below, to show how steep they are", "Taipei 101 appearing through the trees", "Wide: the skyline as the lights come on", "Timelapse from the Six Giant Rocks"],
+        vo: "Elephant Mountain is one of four small hills on the edge of the city named after animals: the tiger, the leopard, the lion and the elephant. It's barely a hike, about twenty minutes of very steep stairs. But at the top, Taipei 101 is right in front of you, and at sunset the whole city switches on. In Hong Kong, the view came with a tram up the Peak. Here, you earn it.",
+        ask: "Ask someone at the top how often they come up here.",
+        about: "The trail starts near Xiangshan MRT (Red line, last stop). About 20–30 min of steep steps to the Six Giant Rocks (六巨石), the classic viewpoint. Sunset is around 17:05 in mid-December: be at the top by about 16:40 and stay for blue hour. Free.",
+        facts: ["Elephant Mountain is one of the 'Four Beasts' hills, with Tiger, Leopard and Lion mountains.", "Taipei 101 is about 15 minutes' walk from the trailhead."],
+        tip: "Crowded at sunset: grab a rock early. Bring a layer: it cools down fast after dark. The steps are slippery when wet; in heavy rain, skip it and go straight to Taipei 101.",
+        go: "Xiangshan MRT exit 2, then follow the signs to the Xiangshan hiking trail (象山步道).",
+        mapLabel: "Six Giant Rocks (viewpoint)",
+        maps: [["Trailhead: Xiangshan Hiking Trail", "Xiangshan Hiking Trail entrance Taipei"]],
+        q: "Elephant Mountain Six Giant Rocks Taipei", ll: [25.0273, 121.5765] },
+      { leg: 1, t: "17:40", mode: "Walk", text: "Down the stairs and along Songren Rd to Taipei 101, about 15–20 min." },
+      { t: "18:00", en: "Taipei 101 Observatory", wiki: ["Taipei 101"], zh: "台北101觀景台", area: "Xinyi", kind: "sight",
+        say: "Taipei 101. Thirty-seven seconds to the 89th floor.",
+        shots: ["The tower from the bottom, looking straight up", "The lift's speed display", "The city at night from the 89th floor", "The giant gold damper ball"],
+        vo: "When it opened in 2004, Taipei 101 was the tallest building in the world, until Dubai's Burj Khalifa took the title in 2010. It's designed like a stalk of bamboo: eight sections of eight floors, because eight is the lucky number. Inside hangs a giant gold ball, a damper of about 660 tonnes that swings to keep the tower steady in typhoons and earthquakes. An hour ago I was looking at this from a mountain. Now I'm looking down at the mountain.",
+        ask: "Ask the staff how far the damper ball moves in a typhoon.",
+        about: "Since July 2026 the ticket counter and entrance are on the 1st floor of the Office Tower (reseller notice: follow the signs). General tickets about NT$600–800 (about €17–22, not confirmed). The damper ball hangs between the 87th and 92nd floors and you can see it from the observatory. Skyline 460, the outdoor walk at the very top, costs much more and must be booked.",
+        facts: ["Taipei 101 was the world's tallest building from 2004 until 2010.", "Its tuned mass damper, a steel ball of about 660 tonnes, steadies the tower in wind and earthquakes.", "The lifts reach the 89th floor in about 37 seconds."],
+        tip: "Clear night: go up. Low cloud: skip the observatory and save the money. The Christmas decorations around Xinyi are worth a walk either way.",
+        go: "Taipei 101, Xinyi Rd Sec 5. Entrance in the Office Tower, 1F.",
+        q: "Taipei 101 Observatory", ll: [25.034, 121.5645] },
+      { leg: 1, t: "19:15", mode: "Taxi", text: "Taipei 101 → Raohe Night Market (Ciyou Temple end), about 10–15 min, about NT$200 (about €6)." },
+      { t: "19:30", en: "Raohe Night Market & Ciyou Temple", wiki: ["Raohe Street Night Market", "Songshan Ciyou Temple"], zh: "饒河街觀光夜市 · 松山慈祐宮", area: "Songshan", kind: "food",
+        say: "Raohe Night Market, with a Mazu temple at the gate. She keeps following me.",
+        shots: ["Ciyou Temple lit up at the market gate", "The pepper bun oven, with buns stuck to the inside wall", "The crowd and the steam down the middle of the market"],
+        shotsIn: ["A pepper bun coming out of the oven", "Breaking it open: steam and pepper"],
+        vo: "At the gate of Raohe Night Market is Ciyou Temple, built in the 1750s for Mazu, the sea goddess. Hong Kong, La Union, Longshan this afternoon, and now here, guarding a night market. Right next to her is the queue for Fuzhou Shizu's pepper buns. They're baked like naan in a tandoor: slapped onto the inside wall of a hot clay oven, and filled with pork, black pepper and a lot of spring onion. You know it's good when the queue is longer than the market is wide.",
+        ask: "Ask the bun makers how many buns they bake in a night.",
+        about: "Raohe is one long lane, so you can't get lost: walk up one side and back down the other. Ciyou Temple (松山慈祐宮), a Mazu temple from the 1750s, is at the east gate, by Songshan MRT. Fuzhou Shizu Pepper Buns (福州世祖胡椒餅) is the stall at that gate, about NT$70 a bun; it has been on the Michelin Bib Gourmand list. The market runs roughly 17:00–24:00.",
+        facts: ["Ciyou Temple was built in the 1750s and is dedicated to Mazu.", "Pepper buns are baked stuck to the inside wall of a clay oven, like naan in a tandoor."],
+        order: [["Pepper bun", "胡椒餅", "Crisp baked bun with pork, black pepper and spring onion"], ["Herbal pork rib soup", "藥燉排骨", "Pork ribs in a dark, sweet herbal broth"], ["Stinky tofu", "臭豆腐", "Fermented tofu, deep-fried or in a spicy broth"]],
+        eat: ["Pepper bun: the juice inside is boiling. Bite a small hole first and let the steam out on camera.", "The crust: flaky on top, crisp and chewy where it touched the oven wall. Then the pepper hits.", "Herbal pork rib soup: dark, sweet and medicinal. Think of it as soup and medicine in the same bowl.", "Stinky tofu: describe the smell honestly, then the taste. It's never as bad as the smell."],
+        tip: "Cash. Step into the temple first (free), then queue for the pepper bun, then walk the market. Home: Songshan MRT, right by the temple.",
+        go: "Raohe St at Bade Rd Sec 4, next to Songshan MRT exit 5.",
+        mapLabel: "Ciyou Temple (market gate)",
+        maps: [["Fuzhou Shizu Pepper Buns", "Fuzhou Shizu Pepper Buns Raohe Night Market"]],
+        q: "Songshan Ciyou Temple Raohe Night Market", ll: [25.051, 121.5776] },
+      { leg: 1, t: "21:30", mode: "MRT", text: "Songshan → Ximen on the Green line, about 25 min, no change." }
+    ]
+  },
+  {
+    id: "tp-thu", region: "tw", date: "2026-12-17", dow: "Thu", dom: "17", color: "#0070bd", line: "Bannan blue",
+    title: "Day trip: cats, lanterns & Jiufen",
+    route: "Fu Hang → Houtong → Shifen → Jiufen → Ningxia",
+    intro: "Early start. Breakfast at the most famous soy milk shop in Taipei, then the train out into the hills north-east of the city: an old coal-mining village taken over by cats, a sky lantern sent up from the railway tracks at Shifen, and Jiufen, an old gold-rush town on a mountainside, just as its lanterns come on.",
+    items: [
+      { leg: 1, t: "06:55", mode: "MRT", text: "Ximen → Shandao Temple, Blue line, 2 stops (about 6 min). Exit 5." },
+      { t: "07:10", en: "Fu Hang Soy Milk", wiki: ["Soy milk"], zh: "阜杭豆漿", area: "Huashan Market, Zhongzheng", kind: "food",
+        say: "Fu Hang. The queue is part of breakfast.",
+        shots: ["The queue down the stairs and along the street", "The clay oven: flatbreads slapped onto the wall"],
+        shotsIn: ["Salty soy milk, curdled, with the toppings", "Thick flatbread with egg, cut open"],
+        vo: "Fu Hang is on the second floor of an old market building, and the queue usually starts down on the street. This is the classic Taiwanese breakfast: soy milk, sweet or salty, with flatbreads baked on the wall of a clay oven. The salty one is the surprise. Hot soy milk is poured over vinegar so it curdles into something like a savoury custard, then topped with dried shrimp, pickles and fried dough. It's been on the Michelin Bib Gourmand list, but at seven in the morning, nobody in this queue cares.",
+        ask: "Ask someone in the queue how long they usually wait, and what they always order.",
+        about: "2nd floor of Huashan Market, 108 Zhongxiao E Rd Sec 1, at Shandao Temple MRT exit 5. Listed Tue–Sun 5:30–12:30, closed Mondays. Queues run from 20 minutes to over an hour; early on a weekday is best. Cash.",
+        facts: ["Fu Hang is on the second floor of Huashan Market.", "Salty soy milk curdles on purpose: the vinegar in the bowl sets it."],
+        order: [["Salty soy milk", "鹹豆漿", "Hot soy milk over vinegar, so it curdles; with dried shrimp, pickles, spring onion and fried dough"], ["Thick flatbread with egg", "厚餅夾蛋", "Flaky flatbread from the clay oven, folded around an omelette"], ["Flatbread with fried dough", "燒餅油條", "Sesame flatbread wrapped around a youtiao (fried dough stick)"]],
+        eat: ["Salty soy milk: stir it on camera and show the curds. Think of it as a savoury custard soup.", "Thick flatbread: listen for the crunch, then the layers. Salty, toasty, chewy.", "Flatbread with youtiao: bread wrapped around fried bread. Explain it with a straight face."],
+        tip: "Be there by 7:10 to make the train. Cash.",
+        go: "Shandao Temple MRT exit 5, upstairs in Huashan Market (華山市場2樓).",
+        q: "Fu Hang Dou Jiang 108 Zhongxiao E Rd Sec 1 Taipei", ll: [25.0444, 121.5251] },
+      { leg: 1, t: "08:00", mode: "Train", text: "Shandao Temple → Taipei Main (Blue line, 1 stop), then a Taiwan Railway (TRA) train east to Ruifang (瑞芳), about 45–60 min. Tap in with your EasyCard. At Ruifang, buy the Pingxi line day pass (about NT$80) and take the Pingxi line to Houtong (the first stop, about 10 min). Pingxi trains run about once an hour: check the times in Google Maps or the TRA app." },
+      { t: "09:30", en: "Houtong Cat Village", wiki: ["Houtong Cat Village"], zh: "猴硐貓村", area: "Ruifang", kind: "sight",
+        say: "Houtong. It used to mine coal. Now it mines cats.",
+        shots: ["The cat bridge over the railway", "Cats asleep on everything", "The old coal plant ruins across the river"],
+        vo: "Houtong was a coal-mining town; the name means 'monkey cave'. When the mines closed, people left and the cats stayed. From around 2008, volunteers started looking after them and posting photos online, and now visitors come by the trainload. There's even a bridge over the railway just to get to the cat side of the village. Think of it as a retirement home for cats, with its own station.",
+        ask: "Ask a shopkeeper or volunteer how many cats live here now.",
+        about: "Cross the footbridge from the station to the cat side of the village (signposted). Free. The ruins of the coal preparation plant are across the river. Only feed them food sold for cats, and don't pick them up.",
+        facts: ["Houtong (猴硐) means 'monkey cave'.", "Houtong was a coal-mining town; the cats stayed after the mines closed."],
+        tip: "45–60 min is enough. Running late? Skip it and go straight on to Shifen.",
+        go: "Houtong Station on the Pingxi line, then the cat bridge.",
+        q: "Houtong Cat Village", ll: [25.0868, 121.8273] },
+      { leg: 1, t: "10:40", mode: "Train", text: "Houtong → Shifen on the Pingxi line, about 30 min." },
+      { t: "11:15", en: "Shifen sky lanterns", wiki: ["Shifen Old Street", "Pingxi line"], zh: "十分老街 · 天燈", area: "Pingxi", kind: "sight",
+        say: "Shifen. You write your wishes on a lantern, then let them go over a railway.",
+        shots: ["The train squeezing through the street between the shops", "Painting your lantern with a brush", "The lantern rising: follow it up", "Wide: the street full of lanterns"],
+        vo: "The Pingxi line was built about a hundred years ago to carry coal out of these hills. The coal is gone, but the trains still run right down the middle of Shifen Old Street, an arm's length from the shops. Between trains, everyone steps onto the tracks to send up sky lanterns. The story goes that lanterns were once a signal to the villages that it was safe to come home. Now you paint your wishes on the sides, light it, and hope the wind is on your side.",
+        ask: "Ask the lantern shop owner what people wish for most.",
+        about: "Lantern shops line the tracks. About NT$150–250 (about €4–7) depending on size and number of colours (not confirmed); the shop helps you light and launch it. Each colour stands for a different wish, and the shop will explain them. Only launch between trains, when the staff say it's clear.",
+        facts: ["The Pingxi line was built about a century ago to carry coal.", "Trains still run right through Shifen Old Street."],
+        tip: "Write your wishes before you light it, and decide what you'll say on camera while it rises. Film the launch wide on the Action 5 Pro.",
+        go: "Shifen Station: the old street runs along the tracks.",
+        q: "Shifen Old Street sky lantern", ll: [25.041, 121.7752] },
+      { t: "12:00", en: "Shifen street snacks", wiki: [], zh: "雞翅包飯 · 花生捲冰淇淋", area: "Pingxi", kind: "food",
+        say: "Lunch by the railway: fried rice inside a chicken wing.",
+        shots: ["The snack stalls along the tracks"],
+        shotsIn: ["The stuffed wing being cut open", "Peanut brittle being shaved onto the wrap"],
+        vo: "Shifen's street food is made for walking. The famous one is a chicken wing with the bones taken out, stuffed with fried rice and grilled. For dessert, a peanut ice cream roll: a thin wrap, shaved peanut brittle, two scoops of ice cream and, yes, fresh coriander. It sounds wrong. It's a Taiwanese classic.",
+        ask: "Ask the ice cream roll seller: coriander or no coriander? What do foreigners usually pick?",
+        about: "Stalls line the tracks. Stuffed chicken wings (雞翅包飯) are the Shifen classic; the peanut ice cream roll (花生捲冰淇淋) is sold here and in Jiufen.",
+        facts: [],
+        order: [["Stuffed chicken wing", "雞翅包飯", "Boned chicken wing stuffed with fried rice, grilled"], ["Peanut ice cream roll", "花生捲冰淇淋", "Thin wrap with shaved peanut brittle, ice cream and coriander"]],
+        eat: ["Chicken wing: cut it in half on camera to show the rice inside.", "Ice cream roll: sweet, salty, crunchy and cold, and then the coriander. Say honestly whether it works.", "Think of it as a crêpe that took a wrong turn and ended up somewhere good."],
+        tip: "Cash. Keep it light: taro balls in Jiufen later.",
+        go: "Along Shifen Old Street.",
+        q: "Shifen Old Street food", ll: [25.0412, 121.776] },
+      { t: "12:45", en: "Shifen Waterfall", wiki: ["Shifen Waterfall"], zh: "十分瀑布", area: "Pingxi", kind: "sight",
+        say: "Shifen Waterfall. They call it Taiwan's Niagara. That's generous.",
+        shots: ["The suspension bridge on the way", "The falls, wide, with the spray", "Slow motion of the water"],
+        vo: "Shifen Waterfall is about 20 metres high and 40 metres wide, and people call it Taiwan's little Niagara. That's ambitious. But after rain, the river turns it into a wide curtain of water, and when the sun comes out you can get a rainbow in the spray.",
+        about: "About 20–25 min walk from Shifen Old Street, following the signs past the visitor centre. Free. Closes in the late afternoon (check the time on the sign).",
+        facts: ["Shifen Waterfall is about 20 metres high and 40 metres wide."],
+        tip: "Skip it if you're behind: Jiufen at dusk matters more. Trains back to Ruifang run about once an hour.",
+        go: "Walk from Shifen Old Street, about 20–25 min, follow the signs.",
+        q: "Shifen Waterfall", ll: [25.0476, 121.7875] },
+      { leg: 1, t: "14:15", mode: "Train", text: "Shifen → Ruifang on the Pingxi line, about 40 min. Then Ruifang → Jiufen: taxi from the station rank, about 15 min, about NT$200–250, or bus 788 or 1062 (about 15–20 min, about NT$15–20)." },
+      { t: "15:30", en: "Jiufen Old Street & taro balls", wiki: ["Jiufen"], zh: "九份老街 · 阿柑姨芋圓", area: "Jiufen", kind: "food",
+        say: "Jiufen. An old gold-rush town on the side of a mountain, above the sea.",
+        shots: ["The narrow covered lane of the old street", "The view down to the sea from the steps", "Taro balls being scooped"],
+        shotsIn: ["Your bowl, with the view behind it"],
+        vo: "Jiufen means 'nine portions'. The story is that when it was only nine families, every delivery came in nine shares. Then gold was found in the hills in the 1890s, and it became a boom town. When the mines closed it faded, until a 1989 film, A City of Sadness, put it back on the map. Up the steps, A-Gan-Yi makes taro balls, chewy little dumplings of taro and sweet potato, and the seats look straight down the mountain.",
+        ask: "Ask the staff how they make the taro balls so chewy.",
+        about: "Jiufen Old Street (Jishan St) is a narrow, mostly covered lane of snack shops. A-Gan-Yi Taro Balls (阿柑姨芋圓) is at 5 Shuqi Rd, up the steps from the old street, with a seating area looking over the hills and the sea. Taro balls come hot or on shaved ice.",
+        facts: ["Jiufen means 'nine portions'.", "Gold was found nearby in the 1890s, and Jiufen became a mining boom town.", "The 1989 film A City of Sadness was shot here and brought visitors back."],
+        order: [["Taro balls, hot", "熱芋圓", "Chewy taro and sweet potato balls in a sweet hot soup"], ["Taro balls on shaved ice", "冰芋圓", "The same, on shaved ice"]],
+        eat: ["Chewiness first: think of it as mochi, but bouncier.", "Taro is earthy and nutty, sweet potato is sweeter. Try to taste the difference on camera.", "Hot on a cool evening: show the steam with the view behind."],
+        tip: "Cash. Thursday afternoon is about as quiet as Jiufen gets.",
+        go: "Jiufen Old Street bus stop, then walk in. A-Gan-Yi is up the Shuqi Rd steps.",
+        mapLabel: "A-Gan-Yi Taro Balls",
+        maps: [["Jiufen Old Street entrance", "Jiufen Old Street"]],
+        q: "A-Gan-Yi Taro Balls Jiufen", ll: [25.1092, 121.8445] },
+      { t: "16:45", fixed: "Sunset ~17:05", en: "A-Mei Tea House at dusk", wiki: ["Jiufen"], zh: "阿妹茶樓", area: "Jiufen", kind: "sight",
+        say: "A-Mei Tea House, as the lanterns come on. You've seen this view before. Everyone has.",
+        shots: ["The red lanterns on the Shuqi Rd steps as they light up", "A-Mei Tea House from the steps below", "Wide, from the viewpoint opposite"],
+        vo: "These steps, these red lanterns and this teahouse are some of the most photographed spots in Taiwan. Everyone will tell you it inspired the bathhouse in Spirited Away. Studio Ghibli has said it didn't. Nobody here is listening. Come at dusk, when the lanterns switch on, and you'll see why the story won't die.",
+        ask: "Ask someone at the teahouse how many times a day they hear 'Spirited Away'.",
+        about: "A-Mei Tea House (阿妹茶樓) sits on the Shuqi Rd steps. You can go in for tea (pricey, often a wait) or just film it from the steps and the viewpoint opposite. The lanterns come on around dusk.",
+        facts: ["Studio Ghibli has said Jiufen wasn't the model for Spirited Away, but the story is everywhere."],
+        tip: "For the classic shot, stand on the steps above the teahouse at dusk. The steps are steep and slippery in rain.",
+        go: "The Shuqi Rd steps (豎崎路), a few minutes from A-Gan-Yi.",
+        q: "A-Mei Tea House Jiufen", ll: [25.1086, 121.8443] },
+      { leg: 1, t: "18:15", mode: "Bus", text: "Bus 1062 from the Jiufen Old Street stop (main road) to Zhongxiao Fuxing MRT, about 1h25, about NT$100. Tap your EasyCard on and off. Then Blue line to Taipei Main and Red line 1 stop to Zhongshan, about 15 min, and walk about 10 min to Ningxia." },
+      { t: "20:15", en: "Ningxia Night Market", wiki: ["Ningxia Night Market"], zh: "寧夏夜市", area: "Datong", kind: "food",
+        say: "Ningxia Night Market. Short, packed, and all food.",
+        shots: ["The lit-up row of stalls down the middle of the road", "The oyster omelette griddle"],
+        shotsIn: ["The fried taro ball broken open", "The oyster omelette with its pink sauce"],
+        vo: "Ningxia is smaller than the famous night markets, and that's the point: it's nearly all food, and the queues are mostly locals. The classic here is the oyster omelette: small oysters, egg and sweet potato starch, fried until it's crisp at the edges and gooey in the middle, under a sweet pink sauce. And taro again, but fried this time: Liu Yu Zi's taro balls have salted egg yolk and pork floss inside. Jiufen did taro sweet. Ningxia does it savoury.",
+        ask: "Ask the oyster omelette cook why they use sweet potato starch.",
+        about: "A short night market along Ningxia Rd, mostly food stalls. Liu Yu Zi (劉芋仔) is known for fried taro balls, and Yuan Huan Bian (圓環邊蚵仔煎) for oyster omelette; both have been Michelin Bib Gourmand picks. Roughly 17:00–24:00.",
+        facts: ["The oyster omelette gets its gooey texture from sweet potato starch."],
+        order: [["Oyster omelette", "蚵仔煎", "Small oysters, egg and sweet potato starch, fried, with a sweet pink sauce"], ["Fried taro ball with egg yolk", "蛋黃芋餅", "Crisp taro ball with salted egg yolk and pork floss inside"]],
+        eat: ["Oyster omelette: the texture is the story. Crisp edges, then a gooey, almost jelly-like middle, then the sweet sauce.", "Fried taro ball: crack it open for the camera and show the yolk. Compare it with this afternoon's chewy taro balls."],
+        tip: "Cash. Too tired after the day trip? Skip it and eat in Ximending near the hotel.",
+        go: "Ningxia Rd, about 10 min walk from Zhongshan MRT.",
+        q: "Ningxia Night Market Taipei", ll: [25.0566, 121.5154] },
+      { leg: 1, t: "21:30", mode: "Taxi", text: "Ningxia → hotel, about 10 min, about NT$150–200. Show the driver the address in the Phrases tab." }
+    ]
+  },
+  {
+    id: "tp-fri", region: "tw", date: "2026-12-18", dow: "Fri", dom: "18", color: "#008659", line: "Songshan–Xindian green",
+    title: "Volcano, hot springs & the Palace Museum",
+    route: "Qixingshan → Beitou → National Palace Museum → Shilin",
+    intro: "North today, all on one side of the city. Taipei's highest peak is a dormant volcano, and I'm climbing it this morning past vents that are still steaming. Then down to Beitou, the hot-spring town built under Japanese rule, the National Palace Museum and its famous cabbage, and Shilin, the biggest night market in Taipei.",
+    items: [
+      { leg: 1, t: "07:15", mode: "MRT", text: "Ximen → Jiantan: Blue line 1 stop to Taipei Main, then the Red line north. About 25 min." },
+      { leg: 1, t: "07:45", mode: "Taxi", text: "Jiantan → Xiaoyoukeng Visitor Center, about 30 min, roughly NT$500–600 (not confirmed). Or the bus: R5 (紅5) from Jiantan to Yangmingshan bus station, then park bus 108 to Xiaoyoukeng, about 1h." },
+      { t: "08:30", en: "Qixingshan volcano hike", wiki: ["Mount Qixing"], zh: "小油坑 → 七星山主峰", area: "Yangmingshan", kind: "sight",
+        say: "Qixingshan. The highest point in Taipei is a volcano, and it's still breathing.",
+        shots: ["Steam pouring out of the vents at Xiaoyoukeng", "Yellow sulphur on the rocks", "The stone steps climbing through the grass", "The summit marker and the view"],
+        vo: "Qixingshan, Seven Star Mountain, is 1,120 metres high, the highest peak in Taipei, and it's a dormant volcano. At the start of the trail, Xiaoyoukeng, the ground is still venting steam and sulphur, so it smells like rotten eggs. Then it's a steep climb up stone steps to the top. On a clear day you can see the whole city and out to the coast. In Baguio, I climbed a mountain called 'cloud'. Here, I'm climbing a volcano.",
+        ask: "Ask another hiker how often they climb it, and whether it's ever clear in December.",
+        about: "Start at Xiaoyoukeng Visitor Center (小油坑遊客服務站); the steam vents are by the car park. The trail to the main peak (七星山主峰) is steep stone steps, roughly 1–1.5 hours up. Then go over the East Peak and down to Lengshuikeng (冷水坑), about 1 hour, and catch park bus 108. Free. Fog is common in winter and you may see nothing from the top.",
+        facts: ["Qixingshan is 1,120 metres high, the highest peak in Taipei.", "It's a dormant volcano, and Xiaoyoukeng still vents steam and sulphur."],
+        tip: "Start by 8:30: a cold front arrives later today, and afternoons are foggier. Hiking shoes, water, a rain jacket and a warm layer: it's windy and much colder at the top. Plan B (heavy rain or thick fog): film the steam vents, skip the summit, and go to Beitou and the museum early.",
+        go: "Xiaoyoukeng Visitor Center, Yangmingshan.",
+        mapLabel: "Xiaoyoukeng (start)",
+        maps: [["Qixingshan main peak", "Qixing Mountain Main Peak Yangmingshan"], ["Lengshuikeng (finish, bus 108)", "Lengshuikeng Visitor Center Yangmingshan"]],
+        q: "Xiaoyoukeng Visitor Center Yangmingshan", ll: [25.1772, 121.5466] },
+      { leg: 1, t: "11:30", mode: "Bus", text: "Lengshuikeng → Yangmingshan bus station on park bus 108, then a bus down to Beitou (check Google Maps), about 1h in total. Or a taxi from Lengshuikeng to Xinbeitou, about 30 min." },
+      { t: "12:30", en: "Beitou Thermal Valley", wiki: ["Beitou Thermal Valley", "Beitou District"], zh: "北投地熱谷", area: "Xinbeitou", kind: "sight",
+        say: "Beitou. A valley of boiling water, in a Taipei suburb.",
+        shots: ["Steam rising off the green pool", "The wooden Beitou Library in the park", "Xinbeitou's old streets"],
+        vo: "Beitou became a hot-spring resort when Taiwan was under Japanese rule, and it still feels like a little piece of Japan. Thermal Valley is one of the sources: a steaming, acidic, sulphur-green pool, far too hot to touch. Beitou even has a mineral named after it, hokutolite, found here and at one hot spring in Japan. This morning I climbed the volcano. This is where its water comes out.",
+        about: "Thermal Valley is about 10 min walk up through Beitou Park from Xinbeitou MRT. Free. Listed hours about 9:00–17:00, closed Mondays. You can't bathe here. The Millennium public hot spring is still closed for renovation, and the Hot Spring Museum may be too. To soak: Longnice (瀧乃湯), an old Japanese-era bathhouse (nude, men and women separate, no filming inside; ☎ 02-2898-8680), or a private hot-spring room at a hotel.",
+        facts: ["Beitou was developed as a hot-spring resort under Japanese rule.", "Hokutolite, a mineral named after Beitou, is found here and at one hot spring in Japan."],
+        tip: "Lunch near Xinbeitou MRT. The museum is the priority, so if you soak, keep it to 30 min.",
+        go: "Xinbeitou MRT, then walk up through Beitou Park, about 10 min.",
+        mapLabel: "Thermal Valley",
+        maps: [["Beitou Library", "Beitou Public Library Taipei"], ["Longnice Hot Spring", "Longnice Hot Spring Beitou"]],
+        q: "Beitou Thermal Valley", ll: [25.1378, 121.5113] },
+      { leg: 1, t: "14:00", mode: "Taxi", text: "Xinbeitou → National Palace Museum, about 20 min, about NT$300–350 (not confirmed). By MRT: Xinbeitou → Beitou → Shilin (Red line), then bus R30 (紅30) or 255 to the museum." },
+      { t: "14:30", en: "National Palace Museum", wiki: ["National Palace Museum"], zh: "國立故宮博物院", area: "Shilin", kind: "sight",
+        say: "The National Palace Museum. Home of the most famous cabbage in the world.",
+        shots: ["The building and the long stairway, from below", "The Jadeite Cabbage (no flash)", "The Meat-shaped Stone", "The crowd around the case"],
+        vo: "Most of what's in here once belonged to the emperors in Beijing's Forbidden City. During the Chinese Civil War, hundreds of thousands of pieces were packed into crates and shipped across the strait to Taiwan in 1948 and 1949. The two stars are not what you'd expect: a piece of jade carved into a cabbage, with two insects on the leaves, and a stone carved and dyed to look exactly like a piece of braised pork belly. The pork belly has its own queue.",
+        ask: "Ask a guide which piece they think is underrated.",
+        about: "Open Tue–Sun 9:00–17:00 (last tickets about 16:30), closed Mondays. About NT$350 (about €10, not confirmed). The Jadeite Cabbage and Meat-shaped Stone are sometimes lent out or moved, so check the gallery map at the entrance. Photos without flash are generally allowed.",
+        facts: ["Much of the collection came from the Forbidden City in Beijing and was shipped to Taiwan in 1948–49.", "The Meat-shaped Stone is jasper, carved and dyed to look like braised pork belly."],
+        tip: "Two hours is plenty: go straight to the cabbage and the pork, then pick one more gallery. Lockers at the entrance for your bag. Rainy day? This is the best place to be.",
+        go: "221 Zhishan Rd Sec 2, Shilin.",
+        q: "National Palace Museum Taipei", ll: [25.1024, 121.5485] },
+      { leg: 1, t: "16:45", mode: "Taxi", text: "Museum → Shilin Night Market, about 10–15 min, about NT$200. Or bus R30 back to Shilin MRT, then the Red line 1 stop to Jiantan." },
+      { t: "17:15", en: "Shilin Night Market", wiki: ["Shilin Night Market"], zh: "士林夜市", area: "Shilin", kind: "food",
+        say: "Shilin. The biggest night market in Taipei, and I've only got one stomach.",
+        shots: ["The crowds in the lanes at dusk", "The basement food court in the market building", "The giant chicken cutlet being cut"],
+        shotsIn: ["Your chicken cutlet held up next to your face for scale"],
+        vo: "Shilin is the biggest and best-known night market in Taipei. It spreads through a whole block of streets, with games, clothes, and a food court in the basement of the old market building. The famous thing is the giant fried chicken cutlet: a whole chicken breast, flattened, coated and fried until it's about the size of your face. Raohe was one long street. This is a maze.",
+        ask: "Ask a stall owner how long they've been at Shilin, and what's changed.",
+        about: "Across the road from Jiantan MRT exit 1. Food stalls run around the Shilin Market building, with a food court in its basement. Roughly 16:00–24:00, best after dark. Hot-Star Large Fried Chicken (豪大大雞排) is the famous giant cutlet.",
+        facts: ["Shilin is the largest and best-known night market in Taipei."],
+        order: [["Giant fried chicken cutlet", "大雞排", "A whole chicken breast, flattened and fried, about the size of your face"], ["Big sausage wraps small sausage", "大腸包小腸", "A grilled Taiwanese pork sausage inside a sticky-rice sausage, like a hot dog"], ["Grilled squid", "烤魷魚", "Whole grilled squid, brushed with sauce"]],
+        eat: ["Chicken cutlet: hold it up next to your face for scale. Crunch on the mic. Pepper salt and chilli powder on top.", "Big sausage, small sausage: explain the name, then take a bite. Sweet Taiwanese sausage, chewy sticky rice, garlic and pickles.", "Four night markets in three days: pick your favourite and say why."],
+        tip: "Cash. It's busy and it's a maze: drop a pin at Jiantan MRT.",
+        go: "Jiantan MRT exit 1, then cross the road.",
+        q: "Shilin Night Market Taipei", ll: [25.088, 121.5241] },
+      { leg: 1, t: "20:00", mode: "MRT", text: "Jiantan → Taipei Main (Red line), then Blue line 1 stop to Ximen. About 25 min." }
+    ]
+  },
+  {
+    id: "tp-sat", region: "tw", date: "2026-12-19", dow: "Sat", dom: "19", color: "#d9930d", line: "Zhonghe–Xinlu orange",
+    title: "Old Taipei & the great rivalries",
+    route: "Dihua St → Lin Dong Fang → SunnyHills vs Chia Te → CKS Memorial Hall → Din Tai Fung → Christmasland",
+    intro: "Last full day, and probably some rain, so it's mostly under cover. Taipei's oldest trading street and the god in charge of my love life, a beef noodle shop that stays open until three in the morning, a pineapple cake showdown, the changing of the guard, the restaurant that went from selling cooking oil to the most famous soup dumplings in the world, and a Christmas light show to finish.",
+    items: [
+      { leg: 1, t: "09:40", mode: "Taxi", text: "Hotel → Dihua St (Xiahai City God Temple), about 10 min, about NT$150." },
+      { t: "10:00", en: "Dihua Street & Xiahai City God Temple", wiki: ["Dihua Street", "Taipei Xia-Hai City God Temple"], zh: "迪化街 · 臺北霞海城隍廟", area: "Dadaocheng", kind: "sight",
+        say: "Dihua Street. Sacks of dried mushrooms, and a god in charge of my love life.",
+        shots: ["The old arcaded shopfronts", "Sacks of dried mushrooms, scallops and herbs", "Inside the tiny temple: incense and red thread", "The statue of Yue Lao"],
+        vo: "Dihua Street was the heart of Dadaocheng, the river port that made Taipei rich in the late 1800s on tea and dried goods. The shops are still full of dried mushrooms, scallops and Chinese herbs, under arcades that keep the rain off. Halfway down is a tiny temple from 1856 for the City God, but the one everyone comes to see is Yue Lao, the god of marriage. Legend says he ties a red thread between people who are meant to be together. I'm a solo traveller. Let's see what he can do.",
+        ask: "Ask the temple staff how many couples come back to say thank you.",
+        about: "The Xiahai City God Temple (臺北霞海城隍廟), 61 Dihua St Sec 1, was built in 1856. It's small and busy. Staff sell a set for praying to Yue Lao (offerings and a red thread) and show you the steps. Tradition says that if your wish comes true, you come back with wedding cakes to say thanks. Yongle Market (fabric) is a few doors away.",
+        facts: ["The Xiahai City God Temple on Dihua Street was built in 1856.", "Yue Lao, the matchmaker god, is said to tie a red thread between people who are meant to be together."],
+        tip: "Most shops open around 9–10am. The arcades make it a good rainy-day street. Dried mango and Taiwanese tea make good gifts.",
+        go: "61 Dihua St Sec 1 (迪化街一段61號).",
+        mapLabel: "Xiahai City God Temple",
+        maps: [["Dihua Street", "Dihua Street Dadaocheng Taipei"]],
+        q: "Taipei Xia-Hai City God Temple 61 Dihua St", ll: [25.0556, 121.5101] },
+      { leg: 1, t: "11:30", mode: "Taxi", text: "Dihua St → Lin Dong Fang, about 15 min, about NT$200." },
+      { t: "11:45", en: "Lin Dong Fang Beef Noodles", wiki: ["Beef noodle soup"], zh: "林東芳牛肉麵", area: "Zhongshan", kind: "food",
+        say: "Lin Dong Fang. Beef noodle soup: if Taiwan had to pick a national dish, this would be it.",
+        shots: ["The shopfront and the queue", "Noodles coming out of the pot"],
+        shotsIn: ["Your bowl, steam rising", "The jar of beef-fat chilli on the table"],
+        vo: "Here's the strange thing: for a long time, many Taiwanese didn't eat beef. Farm families depended on oxen to work the fields, and eating them felt wrong. Beef noodle soup took off after 1949, with soldiers and families from mainland China, and now Taipei holds a festival for it. Most shops braise it dark and red. Lin Dong Fang goes lighter and clearer, closer to Kau Kee's clear brisket broth in Hong Kong. On the table is a jar of chilli made with beef fat. Use it carefully.",
+        ask: "Ask the staff what goes into the broth, and how much chilli locals add.",
+        about: "274 Bade Rd Sec 2; recent listings say it may have moved round the corner to Andong St (安東街), so check Google Maps. Listed hours about 11:00–03:00. Order half tendon, half beef. The jar on the table is beef-fat chilli oil, and it's strong.",
+        facts: ["Many older Taiwanese avoided beef because oxen worked the farms.", "Beef noodle soup spread in Taiwan after 1949, with arrivals from mainland China."],
+        order: [["Half tendon, half beef noodles", "半筋半肉麵", "Beef noodle soup with braised beef and tendon"], ["Side dishes", "小菜", "Cold sides from the counter: tofu, seaweed, pickles"]],
+        eat: ["Broth first, before anything: lighter than you'd expect, beefy, a little herbal.", "Tendon: soft and sticky, like beef jelly. The beef falls apart.", "Add a small spoon of the beef-fat chilli and taste again. Describe the difference.", "Compare it with Kau Kee's clear brisket broth in Hong Kong."],
+        tip: "Probably cash. Get the small bowl if they have one: pineapple cakes next.",
+        go: "274 Bade Rd Sec 2, Zhongshan (or round the corner on Andong St).",
+        q: "Lin Dong Fang Beef Noodles Taipei", ll: [25.048, 121.5397] },
+      { leg: 1, t: "12:45", mode: "Taxi", text: "Lin Dong Fang → SunnyHills in the Minsheng Community, about 10–15 min, about NT$200." },
+      { t: "13:00", en: "Pineapple cake showdown", wiki: ["Pineapple cake"], zh: "微熱山丘 vs 佳德糕餅", area: "Minsheng & Nanjing E Rd", kind: "food",
+        say: "Hong Kong had the egg tart war. Taiwan has the pineapple cake war.",
+        shots: ["SunnyHills' converted house among the trees", "The free cake and tea on a tray", "Chia Te's queue and counters"],
+        shotsIn: ["Both cakes side by side, cut in half", "The two fillings, close up"],
+        vo: "In Hokkien, the word for pineapple, ong-lai, sounds like 'fortune comes', and that's why pineapple cakes are what everyone takes home from Taiwan. The rivalry: SunnyHills makes theirs with pure Taiwanese pineapple, tart and fibrous, and gives every visitor a free cake and a cup of tea. Chia Te, down the road, is the busy old bakery, and its classic filling is mixed with winter melon to make it smoother and sweeter. In the egg tart war I picked a side. Same rules here.",
+        ask: "Ask the staff at each shop what makes theirs better than the other one.",
+        about: "SunnyHills (微熱山丘), No. 1, Alley 4, Lane 36, Minsheng E Rd Sec 5, in a converted house: visitors get a free cake and tea. Chia Te (佳德糕餅), 88 Nanjing E Rd Sec 5, about 10 min by taxi or 20 min on foot: a busy bakery with a long range. Premium cakes are about NT$35–50 each. Check opening hours on Google Maps.",
+        facts: ["The Hokkien word for pineapple sounds like 'fortune comes'.", "Many traditional pineapple cakes mix pineapple with winter melon for a smoother filling."],
+        order: [["SunnyHills pineapple cake", "微熱山丘鳳梨酥", "Buttery shortcake with pure Taiwanese pineapple"], ["Chia Te pineapple cake", "佳德鳳梨酥", "The classic, with a smoother, sweeter filling"]],
+        eat: ["Cut both in half and hold them up: show the fillings side by side.", "SunnyHills: tart and fibrous, real fruit. Chia Te: smoother, sweeter, more like jam.", "Pick a winner on camera, like the egg tarts."],
+        tip: "Buy gift boxes at your winner: they travel well.",
+        go: "SunnyHills: Lane 36, Minsheng E Rd Sec 5. Then Chia Te: 88 Nanjing E Rd Sec 5.",
+        mapLabel: "SunnyHills (Minsheng)",
+        maps: [["Chia Te Bakery", "Chia Te Bakery 88 Nanjing E Rd Sec 5 Taipei"]],
+        q: "SunnyHills Minsheng Park Taipei", ll: [25.0587, 121.5578] },
+      { leg: 1, t: "14:45", mode: "MRT", text: "Chia Te → Nanjing Sanmin MRT (about 3 min walk), then the Green line straight to Chiang Kai-shek Memorial Hall, about 15 min. Exit 5." },
+      { t: "15:15", fixed: "Guards on the hour, last 17:00", en: "Chiang Kai-shek Memorial Hall", wiki: ["Chiang Kai-shek Memorial Hall"], zh: "中正紀念堂", area: "Zhongzheng", kind: "sight",
+        say: "Chiang Kai-shek Memorial Hall. Huge, blue and white, and still argued about.",
+        shots: ["The Liberty Square gate", "The hall at the top of the stairs, wide", "The guards' rifle drill", "The square, with the concert hall and theatre on either side"],
+        vo: "This hall was built for Chiang Kai-shek, who led the Republic of China and ruled Taiwan under martial law until he died in 1975. It's blue and white, his party's colours, and there are 89 steps, one for each year of his life by the traditional count. Taiwan has spent decades arguing about how to remember him, and in 2024 the honour guard was moved out of his statue hall. The changing of the guard now happens outside, on the hour. It's a spectacle and a history lesson at the same time.",
+        ask: "Ask a local what they think the hall should be used for.",
+        about: "The changing of the guard is outside, in front of the hall, on the hour from 9:00 to 17:00, and takes about 5–10 minutes; it's cancelled in heavy rain. The hall is open about 9:00–18:00. Free.",
+        facts: ["There are 89 steps up to the hall.", "Since 2024, the honour guard no longer stands inside the statue hall."],
+        tip: "Be in place 10 minutes before the hour (16:00 or 17:00). Heavy rain and it's cancelled: go straight to Din Tai Fung and take a number.",
+        go: "Chiang Kai-shek Memorial Hall MRT exit 5.",
+        q: "Chiang Kai-shek Memorial Hall", ll: [25.0346, 121.5216] },
+      { leg: 1, t: "16:15", mode: "Walk", text: "CKS Memorial Hall → Din Tai Fung, Xinyi Rd, about 10 min east (near Dongmen MRT)." },
+      { t: "16:30", en: "Din Tai Fung, Xinyi Road", wiki: ["Din Tai Fung"], zh: "鼎泰豐 信義店", area: "Dongmen", kind: "food",
+        say: "Din Tai Fung, the original. It started out selling cooking oil.",
+        shots: ["The shopfront and the old sign", "People waiting with their numbers", "Chefs pleating dumplings behind the glass"],
+        shotsIn: ["Lifting a dumpling with the spoon underneath", "Biting the top and the soup coming out"],
+        vo: "In 1958, Din Tai Fung was a cooking-oil shop on this road. When tinned oil took over, the family started making soup dumplings to survive, and by 1972 it was a restaurant. In 1993 the New York Times named it one of the world's ten best restaurants, and now it's everywhere, including Hong Kong, where a branch got a Michelin star. Every dumpling gets at least eighteen folds, and the chefs work behind glass so you can watch. You know it's good when the kitchen is the main attraction.",
+        ask: "Ask a server how many dumplings the kitchen makes in a day.",
+        about: "The original branch at 277 Xinyi Rd Sec 2, near Dongmen MRT. Take a number at the door and expect a wait; 16:30 is ahead of the dinner rush. Listed hours about 10:00–21:00 (weekends from 9:00), not confirmed. Tick what you want on the paper menu.",
+        facts: ["Din Tai Fung started in 1958 as a cooking-oil shop and became a restaurant in 1972.", "Each xiaolongbao gets at least 18 folds."],
+        order: [["Pork soup dumplings", "小籠包", "Thin skin, pork filling and hot broth inside"], ["Shrimp and pork wontons in chilli oil", "紅油抄手", "Silky wontons in spicy, garlicky chilli oil"], ["Shrimp fried rice", "蝦仁蛋炒飯", "Fluffy egg fried rice with shrimp"], ["Cucumber salad", "小黃瓜", "Smashed cucumber with garlic and chilli"]],
+        eat: ["How to eat it: dip in vinegar and ginger, put it on the spoon, nibble the top, sip the soup, then eat the rest. Do it slowly for the camera.", "The skin: thin enough to see through, but it doesn't break.", "Chilli oil wontons: silky first, then the heat.", "Compare it with the dim sum in Hong Kong."],
+        tip: "Take a number first, then walk Yongkang Street (5 min away) while you wait: mango shaved ice and Yongkang Beef Noodles, Lin Dong Fang's red-braised rival, are there if you still have room.",
+        go: "277 Xinyi Rd Sec 2 (信義路二段277號), near Dongmen MRT.",
+        q: "Din Tai Fung Xinyi Road 277 Xinyi Rd Sec 2 Taipei", ll: [25.0334, 121.5299] },
+      { leg: 1, t: "18:00", mode: "MRT", text: "Dongmen → Banqiao: Red line to Taipei Main, then the Blue line to Banqiao. About 30 min." },
+      { t: "18:30", en: "Christmasland, New Taipei", wiki: ["Christmasland in New Taipei City"], zh: "新北市歡樂耶誕城", area: "Banqiao", kind: "sight",
+        say: "Last night in Taiwan, and they've lit up a whole city square for Christmas.",
+        shots: ["The giant tree in front of City Hall", "The light show, wide, with the crowd", "The tunnels and arches of lights", "You in the middle of it, Pocket 3 on a stick"],
+        vo: "Most people in Taiwan aren't Christian, but the country goes big on Christmas lights anyway. Every year, New Taipei turns the square outside its city hall in Banqiao into Christmasland: a giant tree, light tunnels, and a light-and-music show every half hour. In Baguio, I had the Christmas Village. This is the city-sized version.",
+        ask: "Ask someone in the crowd if they come every year, and which year was best.",
+        about: "Free. Around New Taipei City Hall and Banqiao Station, 13 Nov–27 Dec 2026. Light shows about every 30 minutes from 17:30 to 23:00, about 5 minutes each.",
+        facts: ["Christmasland is held every winter around New Taipei City Hall in Banqiao."],
+        tip: "Saturday night is the busiest: watch your phone and wallet in the crowd. Light rain makes the lights look better on camera, not worse.",
+        go: "Banqiao Station (Blue line), then follow the crowds to the Citizen Plaza in front of New Taipei City Hall.",
+        q: "New Taipei City Hall Citizen Plaza Banqiao", ll: [25.0129, 121.4646] },
+      { leg: 1, t: "20:30", mode: "MRT", text: "Banqiao → Ximen, Blue line, about 10 min, no change. Pack tonight: you leave at 7:00." }
+    ]
+  },
+  {
+    id: "tp-sun", region: "tw", date: "2026-12-20", dow: "Sun", dom: "20", color: "#8246af", line: "Airport MRT purple",
+    title: "Fly home",
+    route: "Ximen → Taipei Main → Taoyuan Airport",
+    intro: "Last morning. Out of the hotel at seven, the Airport MRT, and the flight back to Manila. It's the Taipei Marathon this morning and the roads in the centre are closed, so I'm taking the train.",
+    items: [
+      { t: "07:00", en: "Check out & goodbye Taipei", wiki: [], zh: "幸福旅店", area: "Neijiang St, Wanhua", kind: "rest",
+        say: "That's Taipei.",
+        vo: "Four days ago, all I knew about Taipei was Taipei 101 and bubble tea. Since then: noodles eaten standing on the street, a temple where I had to ask permission for my fortune, a lantern sent up over a railway, a volcano, a cabbage made of jade, a pineapple cake war, and four night markets. Taipei, you were worth it.",
+        facts: [],
+        tip: "Check-out is 12:00, but you're leaving at 7:00: hand the key in at the desk. Breakfast from a 7-Eleven or FamilyMart on the way: a tea egg (茶葉蛋) and a rice ball (飯糰).",
+        go: "Happiness Inn, Neijiang St.",
+        q: "Happiness Inn 26 Lane 55 Neijiang St Wanhua Taipei", ll: [25.0408, 121.504] },
+      { leg: 1, t: "07:05", mode: "Airport MRT", text: "Ximen → Taipei Main (Blue line, 1 stop), then follow the purple signs to the Airport MRT (A1), about 5–10 min underground, with lifts. Express to Terminal 1, about 35 min, NT$160. Don't take a taxi this morning: the marathon closes roads." },
+      { t: "08:00", fixed: "Departs 10:20", en: "Cebu Pacific Taipei → Manila", wiki: ["Taoyuan International Airport"], zh: "桃園國際機場 第一航廈", area: "Taoyuan Airport", kind: "hub",
+        say: "Taipei, done. Back to Manila.",
+        facts: [],
+        tip: "Check the terminal on your boarding pass (Cebu Pacific says Terminal 1). Spend your last NT$ coins at the convenience store airside, or keep a few for next time.",
+        go: "Airport MRT A12, Airport Terminal 1.",
+        q: "Taoyuan International Airport Terminal 1", ll: [25.0777, 121.233] }
+    ]
   }
   ],
   phrases: [
@@ -2484,7 +2877,38 @@ window.TRIP = {
     { rom: "dong naai cha", zh: "凍奶茶", en: "Iced milk tea" },
     { rom: "siu laat", zh: "小辣", en: "A little spicy" },
     { rom: "dai laat", zh: "大辣", en: "Very spicy" }
-  ]
+  ],
+  // Per-region phrase page and taxi address. A day with region: "tw" uses regions.tw; other days use home and phrases above.
+  regions: {
+    tw: {
+      title: "Mandarin phrases (Taiwan)",
+      sub: "Tap the speaker to hear it (needs a Chinese (Taiwan) voice on your phone).",
+      lang: "zh-TW",
+      home: {
+        en: "Happiness Inn, No. 26, Lane 55, Neijiang St, Wanhua District, Taipei",
+        zh: "台北市萬華區內江街55巷26號 幸福旅店",
+        ll: [25.0408, 121.504]
+      },
+      phrases: [
+        { rom: "nǐ hǎo", zh: "你好", en: "Hello" },
+        { rom: "xiè xie", zh: "謝謝", en: "Thank you" },
+        { rom: "bù hǎo yì si", zh: "不好意思", en: "Excuse me / sorry", note: "To get past someone, or to get a waiter's attention." },
+        { rom: "hǎo chī", zh: "好吃", en: "Delicious", note: "In Taiwanese Hokkien it's hó-tsia̍h: locals love it when you try." },
+        { rom: "duō shǎo qián?", zh: "多少錢？", en: "How much?" },
+        { rom: "zhè ge", zh: "這個", en: "This one" },
+        { rom: "yí ge / liǎng ge", zh: "一個 / 兩個", en: "One / two (of these)" },
+        { rom: "nèi yòng", zh: "內用", en: "Eat here", note: "Shops ask 內用還是外帶? (nèi yòng hái shì wài dài?): eat in or take away?" },
+        { rom: "wài dài", zh: "外帶", en: "Takeaway" },
+        { rom: "bàn táng shǎo bīng", zh: "半糖少冰", en: "Half sugar, less ice", note: "For bubble tea. 微糖 = a little sugar, 無糖 = no sugar, 去冰 = no ice." },
+        { rom: "bú yào là / xiǎo là", zh: "不要辣 / 小辣", en: "Not spicy / a little spicy" },
+        { rom: "bú yòng, xiè xie", zh: "不用，謝謝", en: "No need, thanks" },
+        { rom: "jié zhàng", zh: "結帳", en: "The bill, please" },
+        { rom: "kě yǐ pāi ma?", zh: "可以拍嗎？", en: "Can I film?" },
+        { rom: "wǒ shì Niǔ xī lán rén", zh: "我是紐西蘭人", en: "I'm from New Zealand" },
+        { rom: "zǎo ān", zh: "早安", en: "Good morning" }
+      ]
+    }
+  }
 };
 </script>
 <script>// Photos: lead images of the listed Wikipedia articles, from Wikimedia Commons. Generated by fetching once; credits below.
@@ -3183,24 +3607,35 @@ function show(v){
   $("navPhr").setAttribute("aria-current", v === "phrases" ? "page" : "false");
   $("days").hidden = v !== "days"; window.scrollTo({ top: 0 });
   if (v === "days" && mode === "map") drawMap();
+  if (v === "phrases") renderPhrases();
 }
 $("navDays").onclick = () => show("days");
 $("navPhr").onclick = () => show("phrases");
 
-// ---- phrases
-$("homeZh").textContent = T.home.zh; $("homeEn").textContent = T.home.en;
-$("bigZh").textContent = T.home.zh; $("bigEn").textContent = T.home.en;
+// ---- phrases (per region: Taipei days use Mandarin and the Taipei address)
+const REGIONS = Object.assign({ hk: { title: "Cantonese phrases", sub: "Tap the speaker to hear it (needs a Cantonese voice on your phone).", lang: "zh-HK", home: T.home, phrases: T.phrases } }, T.regions || {});
+const region = () => REGIONS[T.days[dayIdx].region] || REGIONS.hk;
+function pickVoice(lang){
+  if (!("speechSynthesis" in window)) return null;
+  const vs = speechSynthesis.getVoices();
+  if (lang === "zh-HK") return vs.find(v => /zh[-_]HK|yue/i.test(v.lang)) || null;
+  return vs.find(v => /zh[-_](TW|Hant)/i.test(v.lang)) || vs.find(v => /^(zh|cmn)/i.test(v.lang)) || null;
+}
+function renderPhrases(){
+  const r = region();
+  $("phTitle").textContent = r.title; $("phSub").textContent = r.sub;
+  $("homeZh").textContent = r.home.zh; $("homeEn").textContent = r.home.en;
+  $("bigZh").textContent = r.home.zh; $("bigEn").textContent = r.home.en;
+  $("phrases").innerHTML = r.phrases.map((p, i) => `<li><span class="rom">${esc(p.rom)}</span><span class="zh">${esc(p.zh)}<button class="spk" data-say="${i}" aria-label="Say ${esc(p.rom)}"><svg class="i"><use href="#spk"/></svg></button></span><span class="en">${esc(p.en)}</span>${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}</li>`).join("");
+  $("phrases").querySelectorAll("[data-say]").forEach(b => b.onclick = () => {
+    if (!("speechSynthesis" in window)) return;
+    const u = new SpeechSynthesisUtterance(r.phrases[+b.dataset.say].zh); u.lang = r.lang; const v = pickVoice(r.lang); if (v) u.voice = v; u.rate = .85;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  });
+}
 $("homeBig").onclick = () => { $("bigHome").hidden = false; history.pushState({ v: "big" }, ""); };
 $("bigClose").onclick = () => history.back();
-let voice = null;
-function pickVoice(){ const vs = speechSynthesis.getVoices(); voice = vs.find(v => /zh[-_]HK|yue/i.test(v.lang)) || null; }
-if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-$("phrases").innerHTML = T.phrases.map((p, i) => `<li><span class="rom">${esc(p.rom)}</span><span class="zh">${esc(p.zh)}<button class="spk" data-say="${i}" aria-label="Say ${esc(p.rom)}"><svg class="i"><use href="#spk"/></svg></button></span><span class="en">${esc(p.en)}</span>${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}</li>`).join("");
-$("phrases").querySelectorAll("[data-say]").forEach(b => b.onclick = () => {
-  if (!("speechSynthesis" in window)) return;
-  const u = new SpeechSynthesisUtterance(T.phrases[+b.dataset.say].zh); u.lang = "zh-HK"; if (voice) u.voice = voice; u.rate = .85;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
-});
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
 
 $("editsCopy").onclick = async () => {
   const t = editsText().join("\n\n---\n\n"), b = $("editsCopy");
@@ -3225,11 +3660,11 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 
 // ---- clock & boot
 function tick(){
-  const n = hkNow(); $("clock").innerHTML = `${n.date >= "2026-12-04" ? "PH" : "HK"} ${n.hm}<small>${n.wd} ${+n.date.slice(8)} ${["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+n.date.slice(5,7)]}</small>`;
+  const n = hkNow(); $("clock").innerHTML = `${n.date >= "2026-12-16" ? "TW" : n.date >= "2026-12-04" ? "PH" : "HK"} ${n.hm}<small>${n.wd} ${+n.date.slice(8)} ${["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+n.date.slice(5,7)]}</small>`;
 }
 const today = T.days.findIndex(d => d.date === hkNow().date);
 dayIdx = today >= 0 ? today : Math.min(store.get("day", 0), T.days.length - 1);
-applyTheme(); tick(); render();
+applyTheme(); tick(); render(); renderPhrases();
 setInterval(() => { tick(); if ($("detail").hidden && $("prompter").hidden) render(); }, 60000);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 if (today >= 0) requestAnimationFrame(() => { const { now, next } = nowNext(T.days[today]); const s = now || next; const el = s && document.getElementById("st-" + s.id); if (el) el.scrollIntoView({ block: "center" }); });

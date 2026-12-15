@@ -306,7 +306,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </main>
 
   <main id="view-phrases" hidden>
-    <div class="ph-head"><h1>Cantonese phrases</h1><p>Tap the speaker to hear it (needs a Cantonese voice on your phone).</p></div>
+    <div class="ph-head"><h1 id="phTitle">Cantonese phrases</h1><p id="phSub">Tap the speaker to hear it (needs a Cantonese voice on your phone).</p></div>
     <section class="home">
       <h2>Home address for taxis</h2>
       <div class="zh" id="homeZh"></div>
@@ -657,24 +657,35 @@ function show(v){
   $("navPhr").setAttribute("aria-current", v === "phrases" ? "page" : "false");
   $("days").hidden = v !== "days"; window.scrollTo({ top: 0 });
   if (v === "days" && mode === "map") drawMap();
+  if (v === "phrases") renderPhrases();
 }
 $("navDays").onclick = () => show("days");
 $("navPhr").onclick = () => show("phrases");
 
-// ---- phrases
-$("homeZh").textContent = T.home.zh; $("homeEn").textContent = T.home.en;
-$("bigZh").textContent = T.home.zh; $("bigEn").textContent = T.home.en;
+// ---- phrases (per region: Taipei days use Mandarin and the Taipei address)
+const REGIONS = Object.assign({ hk: { title: "Cantonese phrases", sub: "Tap the speaker to hear it (needs a Cantonese voice on your phone).", lang: "zh-HK", home: T.home, phrases: T.phrases } }, T.regions || {});
+const region = () => REGIONS[T.days[dayIdx].region] || REGIONS.hk;
+function pickVoice(lang){
+  if (!("speechSynthesis" in window)) return null;
+  const vs = speechSynthesis.getVoices();
+  if (lang === "zh-HK") return vs.find(v => /zh[-_]HK|yue/i.test(v.lang)) || null;
+  return vs.find(v => /zh[-_](TW|Hant)/i.test(v.lang)) || vs.find(v => /^(zh|cmn)/i.test(v.lang)) || null;
+}
+function renderPhrases(){
+  const r = region();
+  $("phTitle").textContent = r.title; $("phSub").textContent = r.sub;
+  $("homeZh").textContent = r.home.zh; $("homeEn").textContent = r.home.en;
+  $("bigZh").textContent = r.home.zh; $("bigEn").textContent = r.home.en;
+  $("phrases").innerHTML = r.phrases.map((p, i) => `<li><span class="rom">${esc(p.rom)}</span><span class="zh">${esc(p.zh)}<button class="spk" data-say="${i}" aria-label="Say ${esc(p.rom)}"><svg class="i"><use href="#spk"/></svg></button></span><span class="en">${esc(p.en)}</span>${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}</li>`).join("");
+  $("phrases").querySelectorAll("[data-say]").forEach(b => b.onclick = () => {
+    if (!("speechSynthesis" in window)) return;
+    const u = new SpeechSynthesisUtterance(r.phrases[+b.dataset.say].zh); u.lang = r.lang; const v = pickVoice(r.lang); if (v) u.voice = v; u.rate = .85;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  });
+}
 $("homeBig").onclick = () => { $("bigHome").hidden = false; history.pushState({ v: "big" }, ""); };
 $("bigClose").onclick = () => history.back();
-let voice = null;
-function pickVoice(){ const vs = speechSynthesis.getVoices(); voice = vs.find(v => /zh[-_]HK|yue/i.test(v.lang)) || null; }
-if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-$("phrases").innerHTML = T.phrases.map((p, i) => `<li><span class="rom">${esc(p.rom)}</span><span class="zh">${esc(p.zh)}<button class="spk" data-say="${i}" aria-label="Say ${esc(p.rom)}"><svg class="i"><use href="#spk"/></svg></button></span><span class="en">${esc(p.en)}</span>${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}</li>`).join("");
-$("phrases").querySelectorAll("[data-say]").forEach(b => b.onclick = () => {
-  if (!("speechSynthesis" in window)) return;
-  const u = new SpeechSynthesisUtterance(T.phrases[+b.dataset.say].zh); u.lang = "zh-HK"; if (voice) u.voice = voice; u.rate = .85;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
-});
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
 
 $("editsCopy").onclick = async () => {
   const t = editsText().join("\n\n---\n\n"), b = $("editsCopy");
@@ -699,11 +710,11 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 
 // ---- clock & boot
 function tick(){
-  const n = hkNow(); $("clock").innerHTML = `${n.date >= "2026-12-04" ? "PH" : "HK"} ${n.hm}<small>${n.wd} ${+n.date.slice(8)} ${["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+n.date.slice(5,7)]}</small>`;
+  const n = hkNow(); $("clock").innerHTML = `${n.date >= "2026-12-16" ? "TW" : n.date >= "2026-12-04" ? "PH" : "HK"} ${n.hm}<small>${n.wd} ${+n.date.slice(8)} ${["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+n.date.slice(5,7)]}</small>`;
 }
 const today = T.days.findIndex(d => d.date === hkNow().date);
 dayIdx = today >= 0 ? today : Math.min(store.get("day", 0), T.days.length - 1);
-applyTheme(); tick(); render();
+applyTheme(); tick(); render(); renderPhrases();
 setInterval(() => { tick(); if ($("detail").hidden && $("prompter").hidden) render(); }, 60000);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 if (today >= 0) requestAnimationFrame(() => { const { now, next } = nowNext(T.days[today]); const s = now || next; const el = s && document.getElementById("st-" + s.id); if (el) el.scrollIntoView({ block: "center" }); });
