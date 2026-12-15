@@ -130,7 +130,6 @@ svg.i.s{width:16px;height:16px}
 .dc[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
 .dc[aria-pressed="true"] i{display:none}
 .dc.today::after{content:"TODAY";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:800;letter-spacing:.05em;background:var(--amber);color:#14151a;padding:1px 5px;border-radius:5px}
-.chip.intro{background:var(--coral-soft);color:var(--coral-ink)}
 .list{padding:12px 16px 0}
 
 /* stop cards */
@@ -170,7 +169,7 @@ svg.i.s{width:16px;height:16px}
 .btn.ink{background:var(--ink);color:var(--solid)}
 
 /* nav */
-.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(330px,calc(100% - 40px));height:68px;border-radius:34px;display:flex;align-items:center;padding:5px;z-index:40;box-shadow:var(--lift)}
+.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(240px,calc(100% - 40px));height:68px;border-radius:34px;display:flex;align-items:center;padding:5px;z-index:40;box-shadow:var(--lift)}
 .nav button{flex:1;height:56px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--ink-2)}
 .nav button svg.i{width:24px;height:24px}
 .nav button[aria-current="page"]{background:rgba(16,18,26,.08);color:var(--ink)}
@@ -245,7 +244,6 @@ svg.i.s{width:16px;height:16px}
 .beat li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
 .beat li .zh{color:var(--ink-2);margin-left:6px}
 .beat li .what{display:block;color:var(--ink-2);font-size:14.5px;margin-top:2px}
-.beat .pbtn{margin-top:10px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--coral);color:#fff;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px}
 .beat .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pen{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--card);font-weight:700;font-size:14px;color:var(--ink);flex:none}
 .pen svg.i{width:16px;height:16px}
@@ -268,26 +266,6 @@ svg.i.s{width:16px;height:16px}
 .dbar .v[aria-pressed="true"]{background:var(--ok);color:#fff}
 .dbar .p{background:var(--coral);color:#fff}
 
-/* prompter */
-.pr{background:var(--solid)}
-:root:not([data-theme="dark"]) .pr{background:#fff}
-:root[data-theme="dark"] .pr{background:#000}
-.pr-lens{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:calc(10px + env(safe-area-inset-top));color:var(--coral);font-size:12px;font-weight:800;letter-spacing:.05em}
-.pr-text{flex:1;overflow-y:auto;padding:14px 24px 24px;font-weight:800;line-height:1.18;letter-spacing:-.015em;text-wrap:pretty;max-width:760px;width:100%;margin:0 auto}
-.pr-text .lbl{display:block;font-size:15px;font-weight:700;color:var(--ink-3);margin-bottom:14px;letter-spacing:0}
-.pr-foot{padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
-.pr-foot>div{max-width:600px;margin:0 auto}
-.prog{display:flex;gap:3px;margin:0 8px 12px}
-.prog i{flex:1;height:4px;border-radius:2px;background:var(--rule)}
-.prog i.on{background:var(--coral)}
-.pr-row{display:flex;gap:8px;align-items:center;padding:0 4px 10px 8px}
-.pr-row .where{flex:1;font-weight:600;font-size:15px;color:var(--ink-2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pr-size{display:flex;gap:6px}
-.pr-size button{width:44px;height:44px;border-radius:50%;background:var(--card);font-weight:800}
-.pr-ctl{display:flex;gap:6px;height:68px;border-radius:34px;padding:5px;background:var(--card)}
-.pr-ctl button{flex:1;border-radius:29px;background:var(--solid);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:17px}
-:root[data-theme="dark"] .pr-ctl button{background:var(--card-hi)}
-.pr-ctl button.next{background:var(--coral);color:#fff;flex:1.6}
 
 /* phrases */
 .pgv{position:fixed;inset:0;z-index:30;background:var(--solid);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top)}
@@ -401,7 +379,6 @@ svg.i.s{width:16px;height:16px}
 
 <nav class="nav glass" aria-label="Main">
   <button id="navDays" aria-current="page"><svg class="i"><use href="#i-map"/></svg>Day</button>
-  <button id="navPrompt"><svg class="i"><use href="#cam"/></svg>Prompter</button>
   <button id="navPhr"><svg class="i"><use href="#chat"/></svg>Phrases</button>
 </nav>
 
@@ -416,20 +393,6 @@ svg.i.s{width:16px;height:16px}
   </div>
 </section>
 
-<section class="layer pr" id="prompter" hidden aria-modal="true" role="dialog" aria-label="Prompter">
-  <div class="pr-lens" aria-hidden="true"><svg class="i"><use href="#down"/></svg>LOOK HERE</div>
-  <div class="pr-text" id="prText"></div>
-  <div class="pr-foot"><div>
-    <div class="prog" id="prProg"></div>
-    <div class="pr-row"><div class="where" id="prWhere"></div>
-      <div class="pr-size"><button id="prSmall" aria-label="Smaller text">A−</button><button id="prBig" aria-label="Bigger text">A+</button></div></div>
-    <div class="pr-ctl">
-      <button id="prPrev" aria-label="Previous line" style="flex:none;width:58px"><svg class="i"><use href="#left"/></svg></button>
-      <button id="prClose"><svg class="i"><use href="#x"/></svg>Close</button>
-      <button class="next" id="prNext">Next line<svg class="i"><use href="#right"/></svg></button>
-    </div>
-  </div></div>
-</section>
 
 <div class="big" id="bigHome" hidden role="dialog" aria-label="Address for the driver">
   <div class="zh" id="bigZh"></div><p id="bigEn"></p><button id="bigClose">Done</button>
@@ -558,10 +521,8 @@ function render(){
   const nf = k => d.stops.filter(s => k === "food" ? s.kind === "food" : s.kind === "sight").length;
   const F = [["all", `All ${total}`], ["food", `<svg class="i s"><use href="#bowl"/></svg>Food ${nf("food")}`], ["sight", `<svg class="i s"><use href="#eye"/></svg>See ${nf("sight")}`]].filter(f => f[0] === "all" || nf(f[0]));
   if (!F.some(f => f[0] === filter)) filter = "all";
-  $("filters").innerHTML = `<button class="chip intro" id="introBtn"><svg class="i s"><use href="#play"/></svg>Day intro</button><span class="sep"></span>` +
-    F.map(f => `<button class="chip" data-f="${f[0]}" aria-pressed="${f[0] === filter}">${f[1]}</button>`).join("");
+  $("filters").innerHTML = F.map(f => `<button class="chip" data-f="${f[0]}" aria-pressed="${f[0] === filter}">${f[1]}</button>`).join("");
   $("filters").querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
-  $("introBtn").onclick = () => openPrompter(d, 0);
 
   let html = "";
   d.items.forEach(it => {
@@ -713,10 +674,10 @@ function scriptHTML(s, d){
   const inside = !!(s.shotsIn && s.shotsIn.length), sh = s.shots && s.shots.length;
   if (sh) beat(inside ? "Set the scene: outside" : "Set the scene", inside ? "Film these as you arrive. They go under your voiceover." : "Film these first. They go under your voiceover.", ul(s.shots.map(li)));
   beat("To camera" + badge("say"), inside ? "Film it at the door, before you go in. Short and in the moment." : "Short and in the moment: where you are and why you're here.",
-    editBlock(s, "say", (t, m) => `<p class="txt q${m ? " mine" : ""}">“${escBr(t)}”</p><button class="pbtn" data-prompt><svg class="i"><use href="#cam"/></svg>Open in prompter</button>`), pen("say"));
+    editBlock(s, "say", (t, m) => `<p class="txt q${m ? " mine" : ""}">“${escBr(t)}”</p>`), pen("say"));
   if (inside) beat("Set the scene: inside", "Film these as you sit down, before the food lands.", ul(s.shotsIn.map(li)));
   if (s.vo) beat("Voiceover" + badge("vo"), sh ? "In the edit, this plays over your scene shots. Read it on the spot, or record it later somewhere quiet. Change any words to make it yours." : "Read it on the spot, or record it later. Change any words to make it yours.",
-    editBlock(s, "vo", (t, m) => `<p class="txt vo${m ? " mine" : ""}">${escBr(t)}</p><button class="pbtn" data-prompt="vo"><svg class="i"><use href="#cam"/></svg>Open in prompter</button>`), pen("vo"));
+    editBlock(s, "vo", (t, m) => `<p class="txt vo${m ? " mine" : ""}">${escBr(t)}</p>`), pen("vo"));
   if (s.order && s.order.length) beat("So we ordered…", "Name each dish as it lands and say what it is.",
     ul(s.order.map(o => `<li>${esc(o[0])}<span class="zh">${esc(o[1])}</span>${o[2] ? `<span class="what">${esc(o[2])}</span>` : ""}</li>`)));
   if (food) beat("First bite", "Show it, taste it, describe it: texture, then flavour, then compare it to something people know.", ul(s.eat.map(li)));
@@ -729,8 +690,9 @@ function scriptHTML(s, d){
 }
 
 // ---- detail
-let cur = null, dView = store.get("dView", "script");
+let cur = null, dView = "info";
 function openStop(id, replace){
+  if (!replace || !cur || find(id) !== cur) dView = "info";
   cur = find(id); if (!cur) return;
   const s = cur, d = s.day;
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.q);
@@ -743,13 +705,12 @@ function openStop(id, replace){
         <div class="meta">${s.t ? `<svg class="i s"><use href="#clk"/></svg><span class="t">${esc(s.t)}</span>·` : ""}<span>${esc(KIND[s.kind] || "")} · ${esc(s.area)}</span>${s.fixed ? `<span class="appt" style="margin:0 0 0 4px">${esc(s.fixed)}</span>` : ""}</div></div>
     </div>
     <div class="inner"><div class="dbody">
-      <div class="say"><div class="lbl"><svg class="i s"><use href="#cam"/></svg>Say it</div><q>${escBr(txt(s, "say"))}</q>
-        <div class="acts"><button class="btn coral" data-prompt style="flex:1"><svg class="i s"><use href="#play"/></svg>Open in prompter</button></div></div>
+      <div class="say"><div class="lbl"><svg class="i s"><use href="#cam"/></svg>Say it</div><q>${escBr(txt(s, "say"))}</q></div>
       <div class="box"><div class="lbl"><svg class="i s"><use href="#pin"/></svg>Getting there</div><p>${esc(s.go)}</p>
         <a class="btn" href="${maps}" target="_blank" rel="noopener"><svg class="i s"><use href="#i-map"/></svg>${s.mapLabel ? `Map: ${esc(s.mapLabel)}` : "Open in Google Maps"}</a>${(s.maps || []).map(m => `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m[1])}" target="_blank" rel="noopener"><svg class="i s"><use href="#i-map"/></svg>Map: ${esc(m[0])}</a>`).join("")}</div>
       <div class="seg" role="tablist" aria-label="Stop view">
-        <button role="tab" data-v="script" aria-selected="${dView === "script"}">Script</button>
         <button role="tab" data-v="info" aria-selected="${dView === "info"}">About &amp; order</button>
+        <button role="tab" data-v="script" aria-selected="${dView === "script"}">Script</button>
       </div>
       <div id="dScript" ${dView === "script" ? "" : "hidden"}>${scriptHTML(s, d)}</div>
       <div id="dInfo" ${dView === "info" ? "" : "hidden"}>
@@ -763,9 +724,8 @@ function openStop(id, replace){
     </div><div class="dpad"></div></div>`;
   $("dBack").onclick = () => history.back();
   wireEdits($("dScript"), s);
-  $("dBody").querySelectorAll("[data-prompt]").forEach(b => b.onclick = () => openPrompter(d, prItems(d).findIndex(x => x.id === s.id && !!x.vo === (b.dataset.prompt === "vo" && !!s.vo))));
   $("dBody").querySelectorAll(".seg button").forEach(b => b.onclick = () => {
-    dView = b.dataset.v; store.set("dView", dView);
+    dView = b.dataset.v;
     $("dBody").querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-selected", x === b));
     $("dScript").hidden = dView !== "script"; $("dInfo").hidden = dView !== "info";
   });
@@ -781,41 +741,14 @@ $("dVisit").onclick = () => toggleVisit(cur.id);
 $("dPrev").onclick = () => { const d = cur.day, i = d.stops.indexOf(cur); if (i > 0) openStop(d.stops[i - 1].id, true); };
 $("dNext").onclick = () => { const d = cur.day, i = d.stops.indexOf(cur); if (i < d.stops.length - 1) openStop(d.stops[i + 1].id, true); };
 
-// ---- prompter
-let pr = { day: null, i: 0 }, prSize = store.get("prSize", 38);
-function prItems(d){ return [{ label: `${d.dow} ${d.dom} · Day intro`, text: d.intro, where: d.title }].concat(d.stops.flatMap(s => [{ label: `${s.en} · To camera`, text: txt(s, "say"), where: `${s.en}  ${s.zh}`, id: s.id }].concat(s.vo ? [{ label: `${s.en} · Voiceover`, text: txt(s, "vo"), where: `${s.en}  ${s.zh}`, id: s.id, vo: 1 }] : []))); }
-function openPrompter(d, i){
-  pr.day = d; pr.i = Math.max(0, i || 0); drawPrompter();
-  if ($("prompter").hidden){ $("prompter").hidden = false; history.pushState({ v: "prompter" }, ""); }
-}
-function drawPrompter(){
-  const items = prItems(pr.day), it = items[pr.i];
-  $("prText").style.fontSize = prSize + "px";
-  $("prText").innerHTML = `<span class="lbl">${esc(it.label)}</span>${escBr(it.text)}`;
-  $("prText").scrollTop = 0;
-  $("prWhere").textContent = `${pr.i + 1} of ${items.length} · ${it.where}`;
-  $("prProg").innerHTML = items.map((_, k) => `<i class="${k <= pr.i ? "on" : ""}"></i>`).join("");
-  $("prPrev").disabled = pr.i === 0; $("prNext").disabled = pr.i === items.length - 1;
-}
-$("prPrev").onclick = () => { if (pr.i > 0){ pr.i--; drawPrompter(); } };
-$("prNext").onclick = () => { if (pr.i < prItems(pr.day).length - 1){ pr.i++; drawPrompter(); } };
-$("prClose").onclick = () => history.back();
-$("prSmall").onclick = () => { prSize = Math.max(22, prSize - 4); store.set("prSize", prSize); drawPrompter(); };
-$("prBig").onclick = () => { prSize = Math.min(64, prSize + 4); store.set("prSize", prSize); drawPrompter(); };
-$("navPrompt").onclick = () => {
-  const d = T.days[dayIdx], { next } = nowNext(d);
-  openPrompter(d, next ? prItems(d).findIndex(x => x.id === next.id) : 0);
-};
 document.addEventListener("keydown", e => {
-  if (!$("prompter").hidden){ if (e.key === "ArrowRight") $("prNext").click(); if (e.key === "ArrowLeft") $("prPrev").click(); if (e.key === "Escape") history.back(); }
-  else if ((!$("detail").hidden || !$("tripMenu").hidden) && e.key === "Escape") history.back();
+  if ((!$("detail").hidden || !$("tripMenu").hidden) && e.key === "Escape") history.back();
 });
 
 // ---- history (phone back gesture closes overlays)
 window.addEventListener("popstate", () => {
   if (!$("tripMenu").hidden){ $("tripMenu").hidden = true; return; }
   if (!$("bigHome").hidden){ $("bigHome").hidden = true; return; }
-  if (!$("prompter").hidden){ $("prompter").hidden = true; return; }
   if (!$("detail").hidden){ $("detail").hidden = true; render(); const el = cur && document.getElementById("st-" + cur.id); if (el && snap !== "peek") el.scrollIntoView({ block: "center" }); }
 });
 
@@ -890,7 +823,7 @@ const upcoming = T.days.findIndex(d => d.date > hkNow().date), saved = store.get
 dayIdx = today >= 0 ? today : saved != null ? Math.min(saved, T.days.length - 1) : Math.max(0, upcoming);
 applyTheme(); tick(); render(); renderPhrases();
 requestAnimationFrame(() => { goSnap(snap, false); fitDay(); });
-setInterval(() => { tick(); if ($("detail").hidden && $("prompter").hidden) render(); }, 60000);
+setInterval(() => { tick(); if ($("detail").hidden) render(); }, 60000);
 })();
 </script>
 </body>
