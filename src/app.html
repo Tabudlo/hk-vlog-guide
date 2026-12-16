@@ -481,13 +481,16 @@ function goSnap(s, animate = true){
   $("sheet").dataset.snap = s;
 }
 (() => {
-  const h = $("shead"); let y0 = 0, start = 0, t0 = 0, moved = false, down = null;
+  const h = $("shead"); let y0 = 0, start = 0, t0 = 0, moved = false, down = null, dragEnd = -1e9;
+  // A drag shouldn't count as a tap. Phones never send a click after a drag, so only
+  // swallow a click that arrives straight after one (never arm a guard that waits).
+  h.addEventListener("click", ev => { if (performance.now() - dragEnd < 350){ ev.stopPropagation(); ev.preventDefault(); } }, true);
   h.addEventListener("pointerdown", e => { if (e.target.closest(".card .hit, .ck")) return; y0 = e.clientY; start = sheetY; t0 = performance.now(); moved = false; down = e.pointerId; });
   h.addEventListener("pointermove", e => { if (down !== e.pointerId) return; const dy = e.clientY - y0; if (!moved && Math.abs(dy) > 6){ moved = true; h.setPointerCapture(e.pointerId); $("sheet").dataset.snap = "drag"; } if (moved) setSheet(Math.max(0, start + dy), false); });
   const end = e => {
     if (down !== e.pointerId) return; down = null;
     if (!moved) return; if (h.hasPointerCapture(e.pointerId)) h.releasePointerCapture(e.pointerId);
-    h.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true });
+    dragEnd = performance.now();
     const v = (e.clientY - y0) / Math.max(1, performance.now() - t0);
     let best = SNAPS.map(s => [s, Math.abs(snapY(s) - sheetY)]).sort((a, b) => a[1] - b[1])[0][0];
     if (Math.abs(v) > .5) { const i = SNAPS.indexOf(snap) + (v < 0 ? 1 : -1); best = SNAPS[Math.max(0, Math.min(2, i))]; }
@@ -535,7 +538,7 @@ function render(){
   const en = editsText().length; $("editsBox").hidden = !en;
   $("editsN").textContent = `You've edited ${en} script${en === 1 ? "" : "s"}, saved on this phone. Copy them to Notes as a backup.`;
   document.querySelectorAll("#sheet [data-open]").forEach(b => b.onclick = () => openStop(b.dataset.open));
-  document.querySelectorAll("#sheet [data-ck]").forEach(b => b.onclick = () => toggleVisit(b.dataset.ck));
+  document.querySelectorAll("#sheet [data-ck]").forEach(b => onTap(b, () => toggleVisit(b.dataset.ck)));
   $("line").querySelectorAll(".leg").forEach(b => b.onclick = () => b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true"));
   drawMap();
   goSnap(snap, false);
@@ -553,6 +556,18 @@ function cardHTML(it, next, pinned){
 }
 function pickDay(i){ if (i === dayIdx) return; dayIdx = i; store.set("day", i); filter = "all"; render(); fitDay(); $("sbody").scrollTop = 0; renderPhrases(); }
 function find(id){ for (const d of T.days) for (const s of d.stops) if (s.id === id) return s; }
+// Ticks act when the finger lifts, so a phone that drops the click (e.g. right after
+// the sheet was dragged) still registers it. The click that may follow is ignored;
+// a click on its own (keyboard) still works.
+let tapDone = 0;
+function onTap(el, fn){
+  let x = 0, y = 0, id = null;
+  el.onpointerdown = e => { id = e.pointerId; x = e.clientX; y = e.clientY; };
+  el.onpointerup = e => { if (e.pointerId !== id) return; id = null;
+    if (Math.hypot(e.clientX - x, e.clientY - y) > 12) return; tapDone = performance.now(); fn(); };
+  el.onpointercancel = () => { id = null; };
+  el.onclick = e => { e.stopPropagation(); e.preventDefault(); if (performance.now() - tapDone > 700) fn(); };
+}
 function toggleVisit(id){
   visited.has(id) ? visited.delete(id) : visited.add(id);
   store.set("visited", [...visited]); render();
@@ -723,6 +738,7 @@ function openStop(id, replace){
       </div>
     </div><div class="dpad"></div></div>`;
   $("dBack").onclick = () => history.back();
+  $("dBody").querySelectorAll(".box a.btn").forEach(a => onTap(a, () => window.open(a.href, "_blank", "noopener")));
   wireEdits($("dScript"), s);
   $("dBody").querySelectorAll(".seg button").forEach(b => b.onclick = () => {
     dView = b.dataset.v;
@@ -737,7 +753,7 @@ function openStop(id, replace){
   if (!wasOpen) history.pushState({ v: "detail" }, ""); else if (replace) history.replaceState({ v: "detail" }, "");
 }
 function fillVisit(){ const on = visited.has(cur.id); $("dVisit").setAttribute("aria-pressed", on); $("dVisit").querySelector("span").textContent = on ? "Visited" : "Mark visited"; }
-$("dVisit").onclick = () => toggleVisit(cur.id);
+onTap($("dVisit"), () => toggleVisit(cur.id));
 $("dPrev").onclick = () => { const d = cur.day, i = d.stops.indexOf(cur); if (i > 0) openStop(d.stops[i - 1].id, true); };
 $("dNext").onclick = () => { const d = cur.day, i = d.stops.indexOf(cur); if (i < d.stops.length - 1) openStop(d.stops[i + 1].id, true); };
 
