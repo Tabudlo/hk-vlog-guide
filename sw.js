@@ -1,11 +1,14 @@
 // Service worker: saves the photos on the phone once (so they cost no data
 // again and work offline) and keeps a copy of the app for offline use.
 // Map tiles you've viewed are kept too (see below).
-// The page itself is always fetched fresh when there's signal, so updates
-// show up straight away.
-const APP = "hkvg-app-728b9bf9d5";
+// The page opens straight away from the copy saved on the phone, even on slow
+// or no signal. A fresh copy is fetched in the background; when it differs,
+// the page is told so it can offer "New version ready, tap to load".
+// ↻ (?fresh) fetches from the network first.
+const APP = "hkvg-app-d71f044f0a";
 const IMG = "hkvg-img-v1";
 const TILES = "hkvg-tiles-v1";
+const FONTS = "hkvg-fonts-v1"; // kept across app updates
 const MAX_TILES = 1500; // about 30-40 MB
 async function trimTiles(c){ const keys = await c.keys(); for (let i = 0; i < keys.length - MAX_TILES; i++) await c.delete(keys[i]); }
 const PHOTOS = [
@@ -135,8 +138,30 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(r => { const copy = r.clone(); caches.open(APP).then(c => c.put("./index.html", copy)); return r; })
-      .catch(async () => (await caches.match("./index.html")) || Response.error()));
+    const fresh = () => fetch(req.url, { cache: "no-cache", credentials: "same-origin" });
+    const save = async r => { if (r.ok) await (await caches.open(APP)).put("./index.html", r.clone()); return r; };
+    if (url.searchParams.has("fresh")) {
+      // ↻ pressed: network first, saved copy if that fails.
+      e.respondWith(fresh().then(save).catch(async () => (await caches.match("./index.html")) || Response.error()));
+      return;
+    }
+    e.respondWith((async () => {
+      const cached = await caches.match("./index.html");
+      if (!cached) return fresh().then(save);
+      const before = cached.clone().text(); // read now: the original goes to the page
+      // Open the saved copy now; check for a newer one in the background.
+      e.waitUntil((async () => {
+        try {
+          const r = await fresh();
+          if (!r.ok) return;
+          const [a, b] = await Promise.all([before, r.clone().text()]);
+          if (a === b) return;
+          await save(r);
+          for (const c of await self.clients.matchAll({ type: "window", includeUncontrolled: true })) c.postMessage({ type: "update-ready" });
+        } catch (err) {}
+      })());
+      return cached;
+    })());
     return;
   }
   // Map tiles: keep every tile you've viewed so those maps work offline later.
@@ -152,6 +177,6 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(caches.open(APP).then(async c => (await c.match(req)) || fetch(req).then(r => { c.put(req, r.clone()); return r; })));
+    e.respondWith(caches.open(FONTS).then(async c => (await c.match(req)) || fetch(req).then(r => { c.put(req, r.clone()); return r; })));
   }
 });
